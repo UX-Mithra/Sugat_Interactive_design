@@ -1,3 +1,5 @@
+import background from './source/scene.png'
+import spices from './source/spices.png'
 import React,{useLayoutEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import gsap from 'gsap'
@@ -27,8 +29,8 @@ function Orbit({side}){
 function Product({name}){
  return <div id={name} className="product" data-flip-id={name}>
  <div className="arrival"><div className="parallax"><div className="hover"><div className="float">
- <img src={name+'.png'} alt={name==='tableware'?'Eco-friendly plates, cups and bowls':name==='spices'?'Indian chilli, turmeric, pepper and whole spices':'Ornate brass elephant and traditional metalwork'}/>
- {name==='spices'&&['pepper0','pepper1','pepper2','chilli'].map((n,i)=><img className="accent" key={n} src={n+'.png'} alt="" style={{left:[952,991,1062,1003][i]/16.08+'%',top:[893,863,815,793][i]/9.78+'%',width:[44,38,48,365][i]/16.08+'%',animationDelay:-i+'s'}}/>)}
+ <img src={name==='spices'?spices:name+'.png'} alt={name==='tableware'?'Eco-friendly plates, cups and bowls':name==='spices'?'Indian chilli, turmeric, pepper and whole spices':'Ornate brass elephant and traditional metalwork'}/>
+
  </div></div></div></div></div>
 }
 const labels=['Sustainable Solutions','Authentic Indian Quality','Global Exports']
@@ -43,10 +45,11 @@ function Hero(){
  const mm=gsap.matchMedia()
  mm.add({reduce:'(prefers-reduced-motion: reduce)',all:'(min-width:0px)'},({conditions:{reduce}})=>{
  const q=gsap.utils.selector(scene)
+ gsap.set(".product",{xPercent:-50})
  const intro=gsap.timeline({defaults:{duration:.58,ease:'power3.out'}})
- intro.from('.sky',{opacity:0},0).from('.sun,.leaf',{opacity:0},.1).from('.branch',{xPercent:-12,yPercent:-15,opacity:0},.16)
+ intro
  .from('small',{opacity:0,y:8},.23).from('h1 span',{yPercent:110,stagger:.1},.31)
- .from('p,.action',{opacity:0,y:12,stagger:.07},.55).from('.base',{yPercent:22,opacity:0},.69)
+ .from('p,.action',{opacity:0,y:12,stagger:.07},.55).from('.shadow',{opacity:0},.82)
  .from('.arrival',{xPercent:i=>[ -15,0,15][i],yPercent:i=>i===1?22:5,opacity:0,stagger:.1},.81)
  .from('.strand path',{strokeDasharray:3400,strokeDashoffset:3400,duration:.76},1.12)
  .from('.light,.spark',{visibility:'hidden',duration:.01},1.6).from('.values',{opacity:0,y:9},1.4)
@@ -59,12 +62,12 @@ function Hero(){
  scroll.current=transition.scrollTrigger
  transition.to('.copy',{yPercent:reduce?0:-65,autoAlpha:0,duration:.7},0)
  .to('.values,.shadow',{opacity:0,duration:.35},0)
- .to('.base',{yPercent:reduce?0:105,opacity:0,duration:1},0)
+
  .to('.orbit',{scale:reduce?1:1.22,opacity:0,duration:.65},0)
- .to('.sky,.sun,.decor',{opacity:0,duration:1},0)
- .to('.decor',{yPercent:reduce?0:-18,duration:1},0)
+ .to('.backdrop',{opacity:0,duration:1},0)
+
  .to('.product',{y:()=>-innerHeight*.16,scale:reduce?1:.86,rotation:i=>reduce?0:(i-1)*2,duration:1},0)
- const moves=['.sky','.branch','.parallax','.orbit','.edge','.leaf'].flatMap((s,i)=>q(s).map(el=>({x:gsap.quickTo(el,'x',{duration:.7}),y:gsap.quickTo(el,'y',{duration:.7}),d:[3,5,8,7,14,10][i]})))
+ const moves=q('.parallax').map(el=>({x:gsap.quickTo(el,'x',{duration:.7}),y:gsap.quickTo(el,'y',{duration:.7}),d:3}))
  function move(e){
  if(reduce||e.pointerType==='touch'||scene.current.classList.contains('paused'))return
  const reset=e.type==='pointerleave'
@@ -77,16 +80,16 @@ function Hero(){
  return ()=>mm.revert()
  },[])
  return <main ref={scene} className={paused?'paused':''}>
- <img className="sky" src="sky.png" alt=""/><div className="sun"/>
- <div className="decor"><div className="branch"><img src="branch.png" alt=""/></div>
- {[0,1,2,3].map(i=><div key={i} className={'leaf l'+i}><img src={'leaf'+i+'.png'} alt=""/></div>)}</div>
+ <img className="backdrop" src={background} alt=""/>
+
+
  <div className="copy"><small>INDIA TO THE WORLD</small>
  <h1><div><span>Sustainable Indian Exports</span></div><div><span>for a Global Market</span></div></h1>
  <p>Eco-friendly tableware, authentic spices, and traditional handicrafts — thoughtfully sourced from India.</p>
  <div className="action"><button onPointerMove={e=>{if(e.pointerType==='mouse'&&!paused){const b=e.currentTarget,r=b.getBoundingClientRect();b.style.translate=(e.clientX-r.left-r.width/2)*.045+'px '+(e.clientY-r.top-r.height/2)*.12+'px'}}} onPointerLeave={e=>e.currentTarget.style.translate=''} onClick={()=>window.scrollTo({top:scroll.current.end,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}>Explore Our Products <span>→</span></button></div></div>
- <div className="base"><img src="platform.png" alt=""/>{names.map(n=><div key={n} className={'shadow '+n}/>)}<Values/></div>
+ <div className="base">{names.map(n=><div key={n} className={'shadow '+n}/>)}<Values/></div>
  <Orbit side="rear"/>{names.map(n=><Product name={n} key={n}/>)}<Orbit side="front"/>
- <div className="decor">{['left','right'].map(n=><img key={n} src={n+'.png'} className={'edge '+n} alt=""/>)}</div>
+
  <button className="pause" aria-label={paused?'Resume motion':'Pause motion'} onClick={()=>{loop.current.paused(!paused);pause(!paused)}}>{paused?'▶':'Ⅱ'}</button>
  </main>
 }
