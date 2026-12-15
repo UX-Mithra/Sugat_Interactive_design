@@ -6,6 +6,9 @@ import {createRoot} from 'react-dom/client'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import './style.css'
+import './discovery.css'
+import Discovery from './Discovery.jsx'
+import {journey} from './journey.js'
 gsap.registerPlugin(ScrollTrigger)
 const names=['tableware','spices','handicrafts']
 const captions={tableware:'Natural Dining', spices:'Indian Flavours', handicrafts:'Artisan Craft'}
@@ -52,7 +55,7 @@ function Hero(){
  const mm=gsap.matchMedia()
  mm.add({reduce:'(prefers-reduced-motion: reduce)',all:'(min-width:0px)'},({conditions:{reduce}})=>{
  const q=gsap.utils.selector(scene)
- gsap.set(".product",{xPercent:-50})
+
  const intro=gsap.timeline({defaults:{duration:.58,ease:'power3.out'}})
  intro
  .from('.leaves',{opacity:0},.3)
@@ -61,18 +64,10 @@ function Hero(){
  .from('.arrival',{xPercent:i=>[ -15,0,15][i],yPercent:i=>i===1?22:5,opacity:0,stagger:.1},.81)
  .from('.values',{opacity:0,y:9},1.4)
  if(reduce)intro.progress(1)
- const transition=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:scene.current,pin:true,start:0,end:'+=90%',scrub:reduce?true:.35,invalidateOnRefresh:true}})
- scroll.current=transition.scrollTrigger
- transition.to('.copy',{yPercent:reduce?0:-65,autoAlpha:0,duration:.7},0)
- .fromTo('.values,.shadow',{opacity:1},{opacity:0,duration:.35,immediateRender:false},0)
-
- .fromTo('.backdrop,.leaves',{opacity:1},{opacity:0,duration:1,immediateRender:false},0)
-
- .to('.jars',{xPercent:reduce?0:188,duration:1},0)
- .to('.product',{y:()=>-innerHeight*.16,scale:reduce?1:.86,rotation:i=>reduce?0:(i-1)*2,duration:1},0)
+ const cleanup=journey(scene.current,scroll,reduce,select,intro)
  const moves=q('.parallax').map(el=>({x:gsap.quickTo(el,'x',{duration:.7}),y:gsap.quickTo(el,'y',{duration:.7}),d:3}))
  function move(e){
- if(reduce||e.pointerType==='touch'||scene.current.classList.contains('paused'))return
+ if(root.dataset.stage!=='hero'||reduce||e.pointerType==='touch'||scene.current.classList.contains('paused'))return
  const reset=e.type==='pointerleave'
  moves.forEach(({x,y,d},i)=>{
  if(!reset && root.dataset.active && root.dataset.active!==names[i])return
@@ -80,11 +75,12 @@ function Hero(){
  }
  const root=scene.current
  root.addEventListener('pointermove',move);root.addEventListener('pointerleave',move)
- return ()=>{root.removeEventListener('pointermove',move);root.removeEventListener('pointerleave',move)}
+ return ()=>{cleanup();root.removeEventListener('pointermove',move);root.removeEventListener('pointerleave',move)}
  },scene)
  return ()=>mm.revert()
  },[])
  function inspect(e){
+  if(scene.current.dataset.stage!=='hero')return
   if(e.target.closest('button'))return select(null)
   if(active && e.pointerType!=='touch'){
    const badge=scene.current.querySelector('#'+active+' .caption').getBoundingClientRect()
@@ -93,7 +89,7 @@ function Hero(){
   const name=productAt(scene.current,e.clientX,e.clientY)
   select(e.pointerType==='touch' && name===active?null:name)
  }
- return <main ref={scene} data-active={active||undefined}
+ return <div className="journey"><main ref={scene} data-active={active||undefined}
  onPointerMove={e=>{if(e.pointerType!=='touch')inspect(e)}}
  onPointerDown={e=>{if(e.pointerType==='touch')inspect(e)}}
  onPointerLeave={e=>{if(e.pointerType!=='touch')select(null)}}
@@ -103,11 +99,12 @@ function Hero(){
  <div className="copy"><small>INDIA TO THE WORLD</small>
  <h1><div><span>Sustainable Indian Exports</span></div><div><span>for a Global Market</span></div></h1>
  <p>Eco-friendly tableware, authentic spices, and traditional handicrafts — thoughtfully sourced from India.</p>
- <div className="action"><button onPointerMove={e=>{if(e.pointerType==='mouse'&&!paused){const b=e.currentTarget,r=b.getBoundingClientRect();b.style.translate=(e.clientX-r.left-r.width/2)*.045+'px '+(e.clientY-r.top-r.height/2)*.12+'px'}}} onPointerLeave={e=>e.currentTarget.style.translate=''} onClick={()=>window.scrollTo({top:scroll.current.end,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}>Explore Our Products <span>→</span></button></div></div>
+ <div className="action"><button onPointerMove={e=>{if(e.pointerType==='mouse'&&!paused){const b=e.currentTarget,r=b.getBoundingClientRect();b.style.translate=(e.clientX-r.left-r.width/2)*.045+'px '+(e.clientY-r.top-r.height/2)*.12+'px'}}} onPointerLeave={e=>e.currentTarget.style.translate=''} onClick={e=>scroll.current.open(e.detail===0)}>Explore Our Products <span>→</span></button></div></div>
  <div className="base">{names.map(n=><div key={n} data-active={active===n} className={'shadow '+n}/>)}<Values/></div>
  {names.map(n=><Product active={active} select={select} name={n} key={n}/>)}
 
  <button className="pause" aria-label={paused?'Resume motion':'Pause motion'} onClick={()=>{pause(!paused)}}>{paused?'▶':'Ⅱ'}</button>
- </main>
+ <Discovery controller={scroll}/>
+ </main></div>
 }
 createRoot(document.getElementById('root')).render(<><Header/><Hero/></>)

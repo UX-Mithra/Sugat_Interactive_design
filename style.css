@@ -46,7 +46,7 @@ button:focus-visible{outline:3px solid #3171c2;outline-offset:4px}
 .values div+div{border-left:1px solid #fff9}
 .values svg{width:1.6em;flex:none}
 .pause{pointer-events:auto;right:1.5%;bottom:2%;background:#35241165;border:1px solid #fff8;width:34px;height:34px;z-index:5;font-size:15px}
-@keyframes float{50%{transform:translate3d(2px,-6px,0) rotate(var(--turn,0deg))}}
+@keyframes float{50%{transform:translate3d(calc(2px * var(--motion)),calc(-6px * var(--motion)),0) rotate(calc(var(--turn,0deg) * var(--motion)))}}
 @keyframes shadow{50%{scale:1.1 1.25;filter:blur(6px);background-color:transparent;opacity:.62}}
 .paused *{animation-play-state:paused!important}
 @media(max-aspect-ratio: 6/5){
