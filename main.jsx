@@ -61,7 +61,7 @@ function Hero(){
  .from('.arrival',{xPercent:i=>[ -15,0,15][i],yPercent:i=>i===1?22:5,opacity:0,stagger:.1},.81)
  .from('.values',{opacity:0,y:9},1.4)
  if(reduce)intro.progress(1)
- const transition=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:scene.current,pin:true,start:'top top',end:'+=90%',scrub:reduce?true:.35,invalidateOnRefresh:true}})
+ const transition=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:scene.current,pin:true,start:0,end:'+=90%',scrub:reduce?true:.35,invalidateOnRefresh:true}})
  scroll.current=transition.scrollTrigger
  transition.to('.copy',{yPercent:reduce?0:-65,autoAlpha:0,duration:.7},0)
  .fromTo('.values,.shadow',{opacity:1},{opacity:0,duration:.35,immediateRender:false},0)
