@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 main{height:100svh;overflow:hidden;position:relative;color:#352411;isolation:isolate}
 img{display:block;width:100%;user-select:none;pointer-events:none}
-.backdrop,.base,.copy,.product,.orbit,.values,.shadow,.pause{position:absolute;pointer-events:none}
+.backdrop,.base,.copy,.product,.values,.shadow,.pause{position:absolute;pointer-events:none}
 .backdrop{inset:0;height:100%}
 .copy{text-align:center;top:3.3%;width:100%;z-index:4}
 small{display:flex;align-items:center;justify-content:center;gap:1em;font:600 clamp(10px,1.33vh,15px) Arial;letter-spacing:.26em;color:#73501e}
@@ -29,6 +29,9 @@ button:focus-visible{outline:3px solid #3171c2;outline-offset:4px}
 .leaf1{left:17%;top:29%;rotate:49deg}
 .leaf2{right:9%;top:14%;animation-delay:-4s;animation-duration:10s}
 .leaf3{right:31%;top:34%;animation-delay:-6s;width:min(3vw,5vh)}
+.leaf4{left:23%;top:19%;width:2.7vw;rotate:55deg;animation:drift 9s -3s ease-in-out infinite alternate-reverse}
+.leaf5{right:19%;top:23%;width:4vw;rotate:-8deg;animation:drift 7s -1s ease-in-out infinite alternate}
+.leaf6{left:33%;top:30%;width:2.2vw;rotate:15deg;animation:drift 11s -8s ease-in-out infinite alternate-reverse}
 @keyframes drift{from{transform:translate(-7px,6px) rotate(-9deg)}to{transform:translate(9px,-12px) rotate(12deg)}}
 .float{position:relative;animation:float 6.3s ease-in-out infinite}
 #handicrafts,.handicrafts{--delay:-3s;--time:7s;--turn:1deg}
@@ -38,9 +41,6 @@ button:focus-visible{outline:3px solid #3171c2;outline-offset:4px}
 .shadow{top:37%;left:17%;width:min(29vw,43vh);height:9%;translate:-50%;background:radial-gradient(ellipse,#472008ba,transparent 70%);filter:blur(4px);animation-name:shadow;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
 .shadow.spices{left:56%;top:44%;width:48%;height:11%}.shadow.handicrafts{left:81%;top:15%;width:33%}
 .jars,.item{filter:drop-shadow(0 4px 3px #4f210638)}
-.orbit{width:100%;height:21%;top:56%;overflow:visible}
-.front{z-index:4;opacity:.75}
-.spark{animation:pulse 1.5s infinite alternate}
 .values{top:54%;height:21%;display:flex;align-items:center;justify-content:center;width:100%;font: min(1.55vw,2.8vh) Georgia;color:#fff8e6;text-shadow:0 1px 4px #482506}
 .values div{display:flex;gap:.6em;align-items:center;padding:0 2.2vw}
 .values div+div{border-left:1px solid #fff9}
@@ -48,11 +48,10 @@ button:focus-visible{outline:3px solid #3171c2;outline-offset:4px}
 .pause{right:1.5%;bottom:2%;background:#35241165;border:1px solid #fff8;width:34px;height:34px;z-index:5;font-size:15px}
 @keyframes float{50%{transform:translate3d(2px,-6px,0) rotate(var(--turn,0deg))}}
 @keyframes shadow{50%{scale:1.1 1.25;filter:blur(6px);background-color:transparent;opacity:.62}}
-@keyframes pulse{to{opacity:.32}}
 .paused *{animation-play-state:paused!important}
 @media(max-aspect-ratio: 6/5){
 .backdrop{width:144%;left:-22%}.copy{top:10%}h1{font-size:6.6vw}p{font-size:min(2.1vw,2vh)}
-.leaf1{top:7%}.leaf3{right:15%;top:41%}
+.leaf4{left:7%;top:29%}.leaf5{right:6%;top:22%}.leaf6{left:24%;top:44%;width:4vw}.leaf1{top:7%}.leaf3{right:15%;top:41%}
 .jars{bottom:22%}
 .values{font-size:1.8vw}
 }
@@ -68,8 +67,7 @@ p{font-size:min(3.65vw,1.95vh);margin-bottom:2.4vh}
 #handicrafts .item{width:60%}
 .jars{width:26%;bottom:39%}
 #spices{width:58%;left:54%;bottom:18%}
-.leaf{width:7%}.leaf3{right:12%;top:53%}
-.orbit{top:60%;height:17%}
+.leaf{width:7%}.leaf4{left:4%;top:48%;width:5%}.leaf5{right:3%;top:30%;width:5%}.leaf6{left:31%;top:55%;width:6%}.leaf3{right:12%;top:53%}
 .values{width:96%;left:2%;font-size:min(3.25vw,1.8vh);text-align:center}
 .values div{width:33.33%;justify-content:center;flex-direction:column;gap:.2em;padding:0 3vw}
 .values svg{width:1.4em}
