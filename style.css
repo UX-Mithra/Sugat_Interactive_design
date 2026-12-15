@@ -2,12 +2,7 @@
 main{height:100svh;overflow:hidden;position:relative;color:#352411;isolation:isolate}
 img{display:block;width:100%;user-select:none;pointer-events:none}
 .backdrop,.base,.copy,.product,.orbit,.values,.shadow,.pause{position:absolute;pointer-events:none}
-/* Map the still photograph to the deeper tabletop in the new composition. */
 .backdrop{inset:0;height:100%}
-.backdrop div{position:absolute;width:100%;background-repeat:no-repeat}
-.wall{top:0;height:57.1%;background-size:100% 154%}
-.surface{top:57%;height:25.2%;background-size:100% 714%;background-position:0 75.5%}
-.rim{top:82%;height:18%;background-size:100% 476.2%;background-position:bottom}
 .copy{text-align:center;top:3.3%;width:100%;z-index:4}
 small{display:flex;align-items:center;justify-content:center;gap:1em;font:600 clamp(10px,1.33vh,15px) Arial;letter-spacing:.26em;color:#73501e}
 small:before,small:after{content:'';width:3.4em;height:1px;background:linear-gradient(90deg,transparent,#b58133)}

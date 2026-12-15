@@ -83,9 +83,7 @@ function Hero(){
  return ()=>mm.revert()
  },[])
  return <main ref={scene} className={paused?'paused':''}>
- <div className="backdrop" aria-hidden="true">
- {['wall','surface','rim'].map(part=><div className={part} key={part} style={{backgroundImage:'url('+background+')'}}/>)}
- </div>
+ <img className="backdrop" src={background} alt=""/>
  <div className="leaves" aria-hidden="true">{[1,2,3].map(i=><img key={i} className={'leaf leaf'+i} src={'display/leaf'+i+'.png'} alt=""/>)}</div>
  <div className="copy"><small>INDIA TO THE WORLD</small>
  <h1><div><span>Sustainable Indian Exports</span></div><div><span>for a Global Market</span></div></h1>
