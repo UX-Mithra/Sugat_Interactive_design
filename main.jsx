@@ -1,5 +1,5 @@
 import background from './source/scene.png'
-import spices from './source/spices.png'
+
 import React,{useLayoutEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import gsap from 'gsap'
@@ -29,7 +29,8 @@ function Orbit({side}){
 function Product({name}){
  return <div id={name} className="product" data-flip-id={name}>
  <div className="arrival"><div className="parallax"><div className="hover"><div className="float">
- <img src={name==='spices'?spices:name+'.png'} alt={name==='tableware'?'Eco-friendly plates, cups and bowls':name==='spices'?'Indian chilli, turmeric, pepper and whole spices':'Ornate brass elephant and traditional metalwork'}/>
+ {name==='handicrafts' && <img className="jars" src="display/jars.png" alt=""/>}
+ <img className="item" src={'display/'+name+'.png'} alt={name==='tableware'?'Eco-friendly plates, cups and bowls':name==='spices'?'Indian chilli, turmeric, pepper and whole spices':'Ornate brass elephant and traditional metalwork'}/>
 
  </div></div></div></div></div>
 }
@@ -48,6 +49,7 @@ function Hero(){
  gsap.set(".product",{xPercent:-50})
  const intro=gsap.timeline({defaults:{duration:.58,ease:'power3.out'}})
  intro
+ .from('.leaves',{opacity:0},.3)
  .from('small',{opacity:0,y:8},.23).from('h1 span',{yPercent:110,stagger:.1},.31)
  .from('p,.action',{opacity:0,y:12,stagger:.07},.55).from('.shadow',{opacity:0},.82)
  .from('.arrival',{xPercent:i=>[ -15,0,15][i],yPercent:i=>i===1?22:5,opacity:0,stagger:.1},.81)
@@ -61,11 +63,12 @@ function Hero(){
  const transition=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:scene.current,pin:true,start:'top top',end:'+=90%',scrub:reduce?true:.35,invalidateOnRefresh:true}})
  scroll.current=transition.scrollTrigger
  transition.to('.copy',{yPercent:reduce?0:-65,autoAlpha:0,duration:.7},0)
- .to('.values,.shadow',{opacity:0,duration:.35},0)
+ .fromTo('.values,.shadow',{opacity:1},{opacity:0,duration:.35,immediateRender:false},0)
 
  .to('.orbit',{scale:reduce?1:1.22,opacity:0,duration:.65},0)
- .to('.backdrop',{opacity:0,duration:1},0)
+ .fromTo('.backdrop,.leaves',{opacity:1},{opacity:0,duration:1,immediateRender:false},0)
 
+ .to('.jars',{xPercent:reduce?0:188,duration:1},0)
  .to('.product',{y:()=>-innerHeight*.16,scale:reduce?1:.86,rotation:i=>reduce?0:(i-1)*2,duration:1},0)
  const moves=q('.parallax').map(el=>({x:gsap.quickTo(el,'x',{duration:.7}),y:gsap.quickTo(el,'y',{duration:.7}),d:3}))
  function move(e){
@@ -80,9 +83,10 @@ function Hero(){
  return ()=>mm.revert()
  },[])
  return <main ref={scene} className={paused?'paused':''}>
- <img className="backdrop" src={background} alt=""/>
-
-
+ <div className="backdrop" aria-hidden="true">
+ {['wall','surface','rim'].map(part=><div className={part} key={part} style={{backgroundImage:'url('+background+')'}}/>)}
+ </div>
+ <div className="leaves" aria-hidden="true">{[1,2,3].map(i=><img key={i} className={'leaf leaf'+i} src={'display/leaf'+i+'.png'} alt=""/>)}</div>
  <div className="copy"><small>INDIA TO THE WORLD</small>
  <h1><div><span>Sustainable Indian Exports</span></div><div><span>for a Global Market</span></div></h1>
  <p>Eco-friendly tableware, authentic spices, and traditional handicrafts — thoughtfully sourced from India.</p>

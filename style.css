@@ -2,12 +2,17 @@
 main{height:100svh;overflow:hidden;position:relative;color:#352411;isolation:isolate}
 img{display:block;width:100%;user-select:none;pointer-events:none}
 .backdrop,.base,.copy,.product,.orbit,.values,.shadow,.pause{position:absolute;pointer-events:none}
+/* Map the still photograph to the deeper tabletop in the new composition. */
 .backdrop{inset:0;height:100%}
-.copy{text-align:center;top:4.7%;width:100%;z-index:4}
+.backdrop div{position:absolute;width:100%;background-repeat:no-repeat}
+.wall{top:0;height:57.1%;background-size:100% 154%}
+.surface{top:57%;height:25.2%;background-size:100% 714%;background-position:0 75.5%}
+.rim{top:82%;height:18%;background-size:100% 476.2%;background-position:bottom}
+.copy{text-align:center;top:3.3%;width:100%;z-index:4}
 small{display:flex;align-items:center;justify-content:center;gap:1em;font:600 clamp(10px,1.33vh,15px) Arial;letter-spacing:.26em;color:#73501e}
 small:before,small:after{content:'';width:3.4em;height:1px;background:linear-gradient(90deg,transparent,#b58133)}
 small:after{transform:rotate(180deg)}
-h1{font:normal min(4.85vw,8.4vh)/1.01 'Times New Roman',serif;letter-spacing:-.045em;margin:1.25vh 0 1.4vh}
+h1{font:normal min(4.75vw,7.7vh)/1.01 'Times New Roman',serif;letter-spacing:-.045em;margin:1.25vh 0 1.4vh}
 h1 div{overflow:hidden;padding:.07em 0;margin:-.07em 0}
 h1 span{display:block}
 h1 div+div{font-style:italic;color:#015c37}
@@ -18,20 +23,30 @@ button{pointer-events:auto;cursor:pointer;border:0;color:white;border-radius:100
 button:focus-visible{outline:3px solid #3171c2;outline-offset:4px}
 @media(hover:hover){.action button:hover{scale:1.035;background-position:100%}.action button:hover span{transform:translateX(4px)}}
 .base{bottom:0;width:100%;height:35.2%}
-.product{width:min(35vw,51vh);bottom:26%;left:20%}
-#handicrafts{left:79.5%;bottom:25.4%}
-#spices{left:50%;bottom:23.4%;width:min(36vw,54vh);z-index:1}
+/* Keep both clusters of brassware together as one product. */
+.product{bottom:20%;left:17%;width:min(32.5vw,56vh);z-index:2}
+#handicrafts{left:64%;bottom:27.5%;width:70%;z-index:1;--turn:.35deg}
+#handicrafts .item{width:min(51%,63vh);margin-left:auto}
+.jars{position:absolute;left:0;bottom:19%;width:min(22%,28vh)}
+#spices{left:56%;bottom:18%;width:min(50vw,81vh);z-index:3}
+.leaves{position:absolute;inset:0;pointer-events:none}
+.leaf{position:absolute;width:min(3.8vw,7vh);animation:drift 8s ease-in-out infinite alternate}
+.leaf1{left:17%;top:29%;rotate:49deg}
+.leaf2{right:9%;top:14%;animation-delay:-4s;animation-duration:10s}
+.leaf3{right:31%;top:34%;animation-delay:-6s;width:min(3vw,5vh)}
+@keyframes drift{from{transform:translate(-7px,6px) rotate(-9deg)}to{transform:translate(9px,-12px) rotate(12deg)}}
 .float{position:relative;animation:float 6.3s ease-in-out infinite}
 #handicrafts,.handicrafts{--delay:-3s;--time:7s;--turn:1deg}
 #spices,.spices{--delay:-1.7s;--time:5.6s}
 .float,.shadow{animation-duration:var(--time,6.3s);animation-delay:var(--delay,0s)}
 
-.shadow{top:25%;left:20%;width:min(29vw,43vh);height:9%;translate:-50%;background:radial-gradient(ellipse,#472008ba,transparent 70%);filter:blur(4px);animation-name:shadow;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
-.shadow.spices{left:50%;top:32%}.shadow.handicrafts{left:80%}
+.shadow{top:37%;left:17%;width:min(29vw,43vh);height:9%;translate:-50%;background:radial-gradient(ellipse,#472008ba,transparent 70%);filter:blur(4px);animation-name:shadow;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.shadow.spices{left:56%;top:44%;width:48%;height:11%}.shadow.handicrafts{left:81%;top:15%;width:33%}
+.jars,.item{filter:drop-shadow(0 4px 3px #4f210638)}
 .orbit{width:100%;height:21%;top:56%;overflow:visible}
-.front{z-index:2}
+.front{z-index:4;opacity:.75}
 .spark{animation:pulse 1.5s infinite alternate}
-.values{top:48%;height:21%;display:flex;align-items:center;justify-content:center;width:100%;font: min(1.55vw,2.8vh) Georgia;color:#fff8e6;text-shadow:0 1px 4px #482506}
+.values{top:54%;height:21%;display:flex;align-items:center;justify-content:center;width:100%;font: min(1.55vw,2.8vh) Georgia;color:#fff8e6;text-shadow:0 1px 4px #482506}
 .values div{display:flex;gap:.6em;align-items:center;padding:0 2.2vw}
 .values div+div{border-left:1px solid #fff9}
 .values svg{width:1.6em;flex:none}
@@ -42,7 +57,8 @@ button:focus-visible{outline:3px solid #3171c2;outline-offset:4px}
 .paused *{animation-play-state:paused!important}
 @media(max-aspect-ratio: 6/5){
 .backdrop{width:144%;left:-22%}.copy{top:10%}h1{font-size:6.6vw}p{font-size:min(2.1vw,2vh)}
-.product{width:39vw;left:18%}#handicrafts{left:81%}#spices{width:39vw}
+.leaf1{top:7%}.leaf3{right:15%;top:41%}
+.jars{bottom:22%}
 .values{font-size:1.8vw}
 }
 @media(max-aspect-ratio: 4/5){
@@ -52,12 +68,17 @@ h1 div:first-child{width:81%;margin:auto;text-wrap:balance}
 p{font-size:min(3.65vw,1.95vh);margin-bottom:2.4vh}
 .action button{font-size:14px;min-height:40px}
 .backdrop{width:158%;left:-29%}
-.product{width:42vw;bottom:27%;left:19%}#handicrafts{bottom:26.4%;left:80%}#spices{bottom:23%;width:46vw}
+.product{width:39%;bottom:22%;left:19%}
+#handicrafts{left:66%;width:67%;bottom:27%}
+#handicrafts .item{width:60%}
+.jars{width:26%;bottom:39%}
+#spices{width:58%;left:54%;bottom:18%}
+.leaf{width:7%}.leaf3{right:12%;top:53%}
 .orbit{top:60%;height:17%}
 .values{width:96%;left:2%;font-size:min(3.25vw,1.8vh);text-align:center}
 .values div{width:33.33%;justify-content:center;flex-direction:column;gap:.2em;padding:0 3vw}
 .values svg{width:1.4em}
-.shadow{top:22%;height:6%}.shadow.spices{top:32%}
+.shadow{top:33%;height:6%}.shadow.spices{top:45%}.shadow.handicrafts{top:19%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pause{display:none}.action button{translate:none!important}}
 @media(max-height:480px) and (orientation:landscape){.copy{top:2%}p{font-size:2.35vh;margin-bottom:1vh}.action button{height:7vh;font-size:2.7vh}}
