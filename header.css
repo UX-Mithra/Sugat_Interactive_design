@@ -1,0 +1,31 @@
+:root{--bar:clamp(60px,4.65vw,88px)}
+.siteHeader{height:var(--bar);background:#13291b;color:#f7f1e3;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;position:relative;z-index:10;font:500 clamp(12px,.91vw,18px)/1.3 system-ui,sans-serif;white-space:nowrap}
+.siteHeader button,.brand{font:inherit;color:inherit;background:none;border-radius:0;text-decoration:none;padding:0;display:flex;align-items:center;min-height:40px}
+.siteHeader button:hover,.siteHeader nav{color:#e1e8c7}
+.siteHeader button:hover{color:#b5cf82}
+.siteHeader :focus-visible{outline:2px solid #d8b560;outline-offset:3px}
+.siteHeader .brand{font:bold clamp(21px,1.63vw,31px)/1 Georgia,serif;gap:.46em}
+.brand b{display:block;font:600 .43em/1.3 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#b0c770;margin-top:.4em}
+.seal{width:calc(var(--bar)*.71);aspect-ratio:1;border:2px solid #c3c9b9;border-radius:50%;overflow:hidden;background:#016b40}
+.seal img{clip-path:circle(49.5% at center);aspect-ratio:1;object-fit:cover;object-position:top}
+.siteHeader nav,.tools{display:flex;align-items:center;gap:1.5vw}
+.tools{gap:1.34vw;margin-left:4.5vw}
+.siteHeader svg{width:1.35em;height:1.35em}
+.tools button{justify-content:center;min-width:1.8em}
+.tools [aria-label="Book a call"]{border:2px dashed #92998a;border-radius:40px;padding:0 .85em;gap:.64em;min-height:3.05em}
+.tools [aria-label=Menu]{display:none}
+.navPanel{position:absolute;top:100%;right:4vw;width:min(350px,92vw);max-height:calc(96svh - var(--bar));overflow:auto;background:#fff9ea;color:#173422;padding:18px 24px 24px;box-shadow:0 14px 36px #2a1a1233;border-radius:0 0 16px 16px;white-space:normal;font-size:15px}
+.panelTitle{display:flex;justify-content:space-between;align-items:center;font: bold 23px Georgia;margin-bottom:8px}
+.navPanel button{width:100%;border-bottom:1px solid #203c281a}
+.navPanel button:hover{color:#016b40;background:#eef0db}
+.panelTitle button{width:auto;border:none}
+.navPanel input{width:100%;padding:12px;margin:4px 0 10px;border:1px solid #a7b294;border-radius:8px;font:inherit}
+@media(max-width:1220px){
+ .siteHeader nav{display:none}.tools [aria-label=Menu]{display:flex}
+ .tools{font-size:15px;gap:2vw;margin:0}.tools button{min-width:34px}
+}
+@media(max-width:660px){
+ .tools [aria-label="Book a call"],.tools [aria-label=WhatsApp],.tools [aria-label="Enquiry list"]{display:none}
+ .tools{gap:1vw}.siteHeader .brand{font-size:20px}
+}
+@media(max-height:500px){:root{--bar:48px}}

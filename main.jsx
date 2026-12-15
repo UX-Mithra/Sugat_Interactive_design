@@ -1,3 +1,4 @@
+import Header from "./Header"
 import background from './source/scene.png'
 
 import React,{useLayoutEffect,useRef,useState} from 'react'
@@ -109,4 +110,4 @@ function Hero(){
  <button className="pause" aria-label={paused?'Resume motion':'Pause motion'} onClick={()=>{pause(!paused)}}>{paused?'▶':'Ⅱ'}</button>
  </main>
 }
-createRoot(document.getElementById('root')).render(<Hero/>)
+createRoot(document.getElementById('root')).render(<><Header/><Hero/></>)

@@ -1,34 +1,34 @@
 *{box-sizing:border-box}
-main{height:100svh;overflow:hidden;position:relative;color:#352411;isolation:isolate}
+main{height:calc(100svh - var(--bar));container-type:size;overflow:hidden;position:relative;color:#352411;isolation:isolate}
 img{display:block;width:100%;user-select:none;pointer-events:none}
 .backdrop,.base,.copy,.product,.values,.shadow,.pause{position:absolute;pointer-events:none}
 .backdrop{inset:0;height:100%}
 .copy{text-align:center;top:3.3%;width:100%;z-index:4}
-small{display:flex;align-items:center;justify-content:center;gap:1em;font:600 clamp(10px,1.33vh,15px) Arial;letter-spacing:.26em;color:#73501e}
+small{display:flex;align-items:center;justify-content:center;gap:1em;font:600 clamp(10px,1.33cqh,15px) Arial;letter-spacing:.26em;color:#73501e}
 small:before,small:after{content:'';width:3.4em;height:1px;background:linear-gradient(90deg,transparent,#b58133)}
 small:after{transform:rotate(180deg)}
-h1{font:normal min(4.75vw,7.7vh)/1.01 'Times New Roman',serif;letter-spacing:-.045em;margin:1.25vh 0 1.4vh}
+h1{font:normal min(4.75vw,7.7cqh)/1.01 'Times New Roman',serif;letter-spacing:-.045em;margin:1.25cqh 0 1.4cqh}
 h1 div{overflow:hidden;padding:.07em 0;margin:-.07em 0}
 h1 span{display:block}
 h1 div+div{font-style:italic;color:#015c37}
-p{font: min(1.32vw,2.05vh)/1.45 Arial;color:#52412f;width:32em;max-width:85%;margin:0 auto 2.1vh;text-wrap:balance}
+p{font: min(1.32vw,2.05cqh)/1.45 Arial;color:#52412f;width:32em;max-width:85%;margin:0 auto 2.1cqh;text-wrap:balance}
 button{pointer-events:auto;cursor:pointer;border:0;color:white;border-radius:100px}
-.action button{background:linear-gradient(110deg,#004d2e,#016b40,#148353);background-size:180%;padding:0 1.65em;height:6.1vh;font:500 clamp(12px,1.8vh,19px) Arial;box-shadow:0 5px 15px #54331033,inset 0 1px #ffffff40;transition:.35s}
+.action button{background:linear-gradient(110deg,#004d2e,#016b40,#148353);background-size:180%;padding:0 1.65em;height:6.1cqh;font:500 clamp(12px,1.8cqh,19px) Arial;box-shadow:0 5px 15px #54331033,inset 0 1px #ffffff40;transition:.35s}
 .action span{display:inline-block;font-size:1.5em;vertical-align:-.06em;margin-left:.45em;transition:.3s}
 button:focus-visible{outline:3px solid #3171c2;outline-offset:4px}
 @media(hover:hover){.action button:hover{scale:1.035;background-position:100%}.action button:hover span{transform:translateX(4px)}}
 .base{bottom:0;width:100%;height:35.2%}
 /* Keep both clusters of brassware together as one product. */
-.product{bottom:20%;left:17%;width:min(32.5vw,56vh);z-index:2}
+.product{bottom:20%;left:17%;width:min(32.5vw,56cqh);z-index:2}
 #handicrafts{left:64%;bottom:27.5%;width:70%;z-index:1;--turn:.35deg}
-#handicrafts .item{width:min(51%,63vh);margin-left:auto}
-.jars{position:absolute;left:0;bottom:19%;width:min(22%,28vh)}
-#spices{left:56%;bottom:18%;width:min(50vw,81vh);z-index:3}
+#handicrafts .item{width:min(51%,63cqh);margin-left:auto}
+.jars{position:absolute;left:0;bottom:19%;width:min(22%,28cqh)}
+#spices{left:56%;bottom:18%;width:min(50vw,81cqh);z-index:3}
 .leaves{position:absolute;inset:0;pointer-events:none}
-.leaf{position:absolute;width:min(3.8vw,7vh);animation:drift 8s ease-in-out infinite alternate}
+.leaf{position:absolute;width:min(3.8vw,7cqh);animation:drift 8s ease-in-out infinite alternate}
 .leaf1{left:17%;top:29%;rotate:49deg}
 .leaf2{right:9%;top:14%;animation-delay:-4s;animation-duration:10s}
-.leaf3{right:31%;top:34%;animation-delay:-6s;width:min(3vw,5vh)}
+.leaf3{right:31%;top:34%;animation-delay:-6s;width:min(3vw,5cqh)}
 .leaf4{left:23%;top:19%;width:2.7vw;rotate:55deg;animation:drift 9s -3s ease-in-out infinite alternate-reverse}
 .leaf5{right:19%;top:23%;width:4vw;rotate:-8deg;animation:drift 7s -1s ease-in-out infinite alternate}
 .leaf6{left:33%;top:30%;width:2.2vw;rotate:15deg;animation:drift 11s -8s ease-in-out infinite alternate-reverse}
@@ -38,10 +38,10 @@ button:focus-visible{outline:3px solid #3171c2;outline-offset:4px}
 #spices,.spices{--delay:-1.7s;--time:5.6s}
 .float,.shadow{animation-duration:var(--time,6.3s);animation-delay:var(--delay,0s)}
 
-.shadow{top:37%;left:17%;width:min(29vw,43vh);height:9%;translate:-50%;background:radial-gradient(ellipse,#472008ba,transparent 70%);filter:blur(4px);animation-name:shadow;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.shadow{top:37%;left:17%;width:min(29vw,43cqh);height:9%;translate:-50%;background:radial-gradient(ellipse,#472008ba,transparent 70%);filter:blur(4px);animation-name:shadow;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
 .shadow.spices{left:56%;top:44%;width:48%;height:11%}.shadow.handicrafts{left:81%;top:15%;width:33%}
 .jars,.item{filter:drop-shadow(0 4px 3px #4f210638)}
-.values{top:54%;height:21%;display:flex;align-items:center;justify-content:center;width:100%;font: min(1.55vw,2.8vh) Georgia;color:#fff8e6;text-shadow:0 1px 4px #482506}
+.values{top:54%;height:21%;display:flex;align-items:center;justify-content:center;width:100%;font: min(1.55vw,2.8cqh) Georgia;color:#fff8e6;text-shadow:0 1px 4px #482506}
 .values div{display:flex;gap:.6em;align-items:center;padding:0 2.2vw}
 .values div+div{border-left:1px solid #fff9}
 .values svg{width:1.6em;flex:none}
@@ -50,16 +50,16 @@ button:focus-visible{outline:3px solid #3171c2;outline-offset:4px}
 @keyframes shadow{50%{scale:1.1 1.25;filter:blur(6px);background-color:transparent;opacity:.62}}
 .paused *{animation-play-state:paused!important}
 @media(max-aspect-ratio: 6/5){
-.backdrop{width:144%;left:-22%}.copy{top:10%}h1{font-size:6.6vw}p{font-size:min(2.1vw,2vh)}
+.backdrop{width:144%;left:-22%}.copy{top:10%}h1{font-size:6.6vw}p{font-size:min(2.1vw,2cqh)}
 .leaf4{left:7%;top:29%}.leaf5{right:6%;top:22%}.leaf6{left:24%;top:44%;width:4vw}.leaf1{top:7%}.leaf3{right:15%;top:41%}
 .jars{bottom:22%}
 .values{font-size:1.8vw}
 }
 @media(max-aspect-ratio: 4/5){
 .copy{top:13%}small{font-size:10px}
-h1{font-size:min(9.7vw,5.35vh);line-height:1.04;margin:2vh auto;width:97%}
+h1{font-size:min(9.7vw,5.35cqh);line-height:1.04;margin:2cqh auto;width:97%}
 h1 div:first-child{width:81%;margin:auto;text-wrap:balance}
-p{font-size:min(3.65vw,1.95vh);margin-bottom:2.4vh}
+p{font-size:min(3.65vw,1.95cqh);margin-bottom:2.4cqh}
 .action button{font-size:14px;min-height:40px}
 .backdrop{width:158%;left:-29%}
 .product{width:39%;bottom:22%;left:19%}
@@ -68,13 +68,13 @@ p{font-size:min(3.65vw,1.95vh);margin-bottom:2.4vh}
 .jars{width:26%;bottom:39%}
 #spices{width:58%;left:54%;bottom:18%}
 .leaf{width:7%}.leaf4{left:4%;top:48%;width:5%}.leaf5{right:3%;top:30%;width:5%}.leaf6{left:31%;top:55%;width:6%}.leaf3{right:12%;top:53%}
-.values{width:96%;left:2%;font-size:min(3.25vw,1.8vh);text-align:center}
+.values{width:96%;left:2%;font-size:min(3.25vw,1.8cqh);text-align:center}
 .values div{width:33.33%;justify-content:center;flex-direction:column;gap:.2em;padding:0 3vw}
 .values svg{width:1.4em}
 .shadow{top:33%;height:6%}.shadow.spices{top:45%}.shadow.handicrafts{top:19%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pause{display:none}.action button{translate:none!important}}
-@media(max-height:480px) and (orientation:landscape){.copy{top:2%}p{font-size:2.35vh;margin-bottom:1vh}.action button{height:7vh;font-size:2.7vh}}
+@media(max-height:480px) and (orientation:landscape){.copy{top:2%}p{font-size:2.35cqh;margin-bottom:1cqh}.action button{height:7cqh;font-size:2.7cqh}}
 .product .hover{transition:opacity .28s ease}
 main[data-active] .product[data-active=false] .hover{opacity:.63}
 /* Each transformed product creates a stacking context for its badge. */
