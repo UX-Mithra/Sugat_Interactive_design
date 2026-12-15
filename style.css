@@ -75,12 +75,16 @@ p{font-size:min(3.65vw,1.95vh);margin-bottom:2.4vh}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pause{display:none}.action button{translate:none!important}}
 @media(max-height:480px) and (orientation:landscape){.copy{top:2%}p{font-size:2.35vh;margin-bottom:1vh}.action button{height:7vh;font-size:2.7vh}}
+.product .hover{transition:opacity .28s ease}
+main[data-active] .product[data-active=false] .hover{opacity:.63}
+/* Each transformed product creates a stacking context for its badge. */
+main .product:is(#tableware,#spices,#handicrafts)[data-active=true]{z-index:4}
 main[data-active] .product[data-active=false] .float,
 main[data-active] .shadow[data-active=false]{animation-play-state:paused}
 .caption{
  position:absolute;left:50%;bottom:3%;translate:-50% 50%;
  text-align:center;white-space:nowrap;color:#293721;
- background:linear-gradient(120deg,#ffebccf5,#e9e6cbf5);
+ background:linear-gradient(120deg,#ffebcc,#e9e6cb);
  border:1px solid #fff9e8;border-radius:100px;
  box-shadow:0 4px 14px #48280829,inset 0 0 0 1px #fff5;
  padding:.58em 1.45em .64em;min-width:9.2em;
