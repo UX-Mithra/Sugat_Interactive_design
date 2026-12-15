@@ -7,12 +7,35 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import './style.css'
 gsap.registerPlugin(ScrollTrigger)
 const names=['tableware','spices','handicrafts']
-function Product({name}){
- return <div id={name} className="product" data-flip-id={name}>
+const captions={tableware:'Natural Dining', spices:'Indian Flavours', handicrafts:'Artisan Craft'}
+const masks=new WeakMap()
+// Ignore transparent padding, especially between the two groups of brassware.
+function productAt(root,x,y){
+ for(const img of root.querySelectorAll('#spices .item,#tableware .item,#handicrafts img')){
+  const rect=img.getBoundingClientRect()
+  if(!img.naturalWidth||x<rect.left||x>=rect.right||y<rect.top||y>=rect.bottom)continue
+  if(!masks.has(img)){
+   const canvas=document.createElement('canvas')
+   canvas.width=256
+   canvas.height=128
+   const ctx=canvas.getContext('2d')
+   ctx.drawImage(img,0,0,256,128)
+   masks.set(img,ctx.getImageData(0,0,256,128).data)
+  }
+  const col=Math.floor((x-rect.left)*256/rect.width)
+  const row=Math.floor((y-rect.top)*128/rect.height)
+  if(masks.get(img)[4*(row*256+col)+3]>35)return img.closest('.product').id
+ }
+ return null
+}
+function Product({name,active,select}){
+ return <div id={name} className="product" data-flip-id={name} data-active={active===name} tabIndex={0} role="group" aria-label={name+' — '+captions[name]}
+ onFocus={()=>select(name)} onBlur={()=>select(null)}>
  <div className="arrival"><div className="parallax"><div className="hover"><div className="float">
  {name==='handicrafts' && <img className="jars" src="display/jars.png" alt=""/>}
  <img className="item" src={'display/'+name+'.png'} alt={name==='tableware'?'Eco-friendly plates, cups and bowls':name==='spices'?'Indian chilli, turmeric, pepper and whole spices':'Ornate brass elephant and traditional metalwork'}/>
 
+ <div className="caption" aria-hidden="true"><span>{captions[name]}</span><strong>{name}</strong></div>
  </div></div></div></div></div>
 }
 const labels=['Sustainable Solutions','Authentic Indian Quality','Global Exports']
@@ -22,6 +45,7 @@ function Values(){
  {[<path d="M6 24C0 7 18 10 28 3Q29 30 8 25M3 29Q10 20 21 13"/>,<><circle cx="16" cy="12" r="9"/><path d="m12 12 3 3 5-6M10 19 6 29l6-2 3 3 2-9m4-2 5 10-6-2-2 3-2-6"/></>,<><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M6 8q10 5 20 0M6 24q10-5 20 0"/></>][i]}</svg>{label}</div>)}</div>
 }
 function Hero(){
+ const [active,select]=useState(null)
  const scene=useRef(),scroll=useRef(),[paused,pause]=useState(false)
  useLayoutEffect(()=>{
  const mm=gsap.matchMedia()
@@ -49,7 +73,9 @@ function Hero(){
  function move(e){
  if(reduce||e.pointerType==='touch'||scene.current.classList.contains('paused'))return
  const reset=e.type==='pointerleave'
- moves.forEach(({x,y,d})=>{x(reset?0:(e.clientX/innerWidth*2-1)*d);y(reset?0:(e.clientY/innerHeight*2-1)*d)})
+ moves.forEach(({x,y,d},i)=>{
+ if(!reset && root.dataset.active && root.dataset.active!==names[i])return
+ x(reset?0:(e.clientX/innerWidth*2-1)*d);y(reset?0:(e.clientY/innerHeight*2-1)*d)})
  }
  const root=scene.current
  root.addEventListener('pointermove',move);root.addEventListener('pointerleave',move)
@@ -57,15 +83,28 @@ function Hero(){
  },scene)
  return ()=>mm.revert()
  },[])
- return <main ref={scene} className={paused?'paused':''}>
+ function inspect(e){
+  if(e.target.closest('button'))return select(null)
+  if(active && e.pointerType!=='touch'){
+   const badge=scene.current.querySelector('#'+active+' .caption').getBoundingClientRect()
+   if(e.clientX>=badge.left && e.clientX<=badge.right && e.clientY>=badge.top && e.clientY<=badge.bottom)return
+  }
+  const name=productAt(scene.current,e.clientX,e.clientY)
+  select(e.pointerType==='touch' && name===active?null:name)
+ }
+ return <main ref={scene} data-active={active||undefined}
+ onPointerMove={e=>{if(e.pointerType!=='touch')inspect(e)}}
+ onPointerDown={e=>{if(e.pointerType==='touch')inspect(e)}}
+ onPointerLeave={e=>{if(e.pointerType!=='touch')select(null)}}
+ onKeyDown={e=>{if(e.key==='Escape')select(null)}} className={paused?'paused':''}>
  <img className="backdrop" src={background} alt=""/>
  <div className="leaves" aria-hidden="true">{[1,2,3,2,1,3].map((asset,i)=><img key={i} className={'leaf leaf'+(i+1)} src={'display/leaf'+asset+'.png'} alt=""/>)}</div>
  <div className="copy"><small>INDIA TO THE WORLD</small>
  <h1><div><span>Sustainable Indian Exports</span></div><div><span>for a Global Market</span></div></h1>
  <p>Eco-friendly tableware, authentic spices, and traditional handicrafts — thoughtfully sourced from India.</p>
  <div className="action"><button onPointerMove={e=>{if(e.pointerType==='mouse'&&!paused){const b=e.currentTarget,r=b.getBoundingClientRect();b.style.translate=(e.clientX-r.left-r.width/2)*.045+'px '+(e.clientY-r.top-r.height/2)*.12+'px'}}} onPointerLeave={e=>e.currentTarget.style.translate=''} onClick={()=>window.scrollTo({top:scroll.current.end,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}>Explore Our Products <span>→</span></button></div></div>
- <div className="base">{names.map(n=><div key={n} className={'shadow '+n}/>)}<Values/></div>
- {names.map(n=><Product name={n} key={n}/>)}
+ <div className="base">{names.map(n=><div key={n} data-active={active===n} className={'shadow '+n}/>)}<Values/></div>
+ {names.map(n=><Product active={active} select={select} name={n} key={n}/>)}
 
  <button className="pause" aria-label={paused?'Resume motion':'Pause motion'} onClick={()=>{pause(!paused)}}>{paused?'▶':'Ⅱ'}</button>
  </main>

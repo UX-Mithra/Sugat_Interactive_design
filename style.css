@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid #3171c2;outline-offset:4px}
 .values div{display:flex;gap:.6em;align-items:center;padding:0 2.2vw}
 .values div+div{border-left:1px solid #fff9}
 .values svg{width:1.6em;flex:none}
-.pause{right:1.5%;bottom:2%;background:#35241165;border:1px solid #fff8;width:34px;height:34px;z-index:5;font-size:15px}
+.pause{pointer-events:auto;right:1.5%;bottom:2%;background:#35241165;border:1px solid #fff8;width:34px;height:34px;z-index:5;font-size:15px}
 @keyframes float{50%{transform:translate3d(2px,-6px,0) rotate(var(--turn,0deg))}}
 @keyframes shadow{50%{scale:1.1 1.25;filter:blur(6px);background-color:transparent;opacity:.62}}
 .paused *{animation-play-state:paused!important}
@@ -75,3 +75,28 @@ p{font-size:min(3.65vw,1.95vh);margin-bottom:2.4vh}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pause{display:none}.action button{translate:none!important}}
 @media(max-height:480px) and (orientation:landscape){.copy{top:2%}p{font-size:2.35vh;margin-bottom:1vh}.action button{height:7vh;font-size:2.7vh}}
+main[data-active] .product[data-active=false] .float,
+main[data-active] .shadow[data-active=false]{animation-play-state:paused}
+.caption{
+ position:absolute;left:50%;bottom:3%;translate:-50% 50%;
+ text-align:center;white-space:nowrap;color:#293721;
+ background:linear-gradient(120deg,#ffebccf5,#e9e6cbf5);
+ border:1px solid #fff9e8;border-radius:100px;
+ box-shadow:0 4px 14px #48280829,inset 0 0 0 1px #fff5;
+ padding:.58em 1.45em .64em;min-width:9.2em;
+ font:clamp(16px,1.46vw,28px)/1.05 Georgia,serif;
+ opacity:0;transform:translateY(7px) scale(.96);
+ transition:opacity .18s,transform .32s ease-out;
+}
+.caption span{display:block;text-transform:uppercase;color:#865b26;font:600 .5em/1.4 Arial;letter-spacing:.15em;margin-bottom:.17em}
+.caption strong{display:block;text-transform:capitalize}
+#handicrafts .caption{left:75%;bottom:4%}
+#spices .caption{bottom:6%}
+.product[data-active=true] .caption{opacity:1;transform:none}
+.product:focus-visible{outline:none}
+.product:focus-visible .caption{outline:2px solid #016b40;outline-offset:3px}
+@media(max-width:700px){
+.caption{font-size:14px;padding:.55em .9em;min-width:8em}
+#handicrafts .caption{left:71%}
+#spices .caption{bottom:12%}
+}
