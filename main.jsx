@@ -1,3 +1,4 @@
+import Materials from './Materials.jsx'
 import Header from "./Header"
 import background from './source/scene.png'
 
@@ -110,6 +111,7 @@ function Hero(){
  <button className="pause" aria-label={paused?'Resume motion':'Pause motion'} onClick={()=>{pause(!paused)}}>{paused?'▶':'Ⅱ'}</button>
  <Discovery controller={scroll}/>
  <Showcase craft={craft} controller={scroll}/>
+ <Materials controller={scroll} scene={scene}/>
  {craft.modal}
  </main></div>
 }

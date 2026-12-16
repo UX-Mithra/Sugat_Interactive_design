@@ -1,3 +1,4 @@
+import {materialMotion} from './materialMotion.js'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 
@@ -28,6 +29,8 @@ export function journey(root,controller,reduce,select,intro){
  const streak=one('.craftLight'),floor=one('.craftFloor'),actions=one('.craftActions')
  const description=one('.craftStory p'),kicker=one('.craftStory .craftKicker')
  let arrival,craftPan,rest,bridge,display,focusCraft=false
+ const materials=materialMotion(root,reduce)
+ let materialArrival
  const progress={px:0}
  const moveTo=top=>window.scrollTo({top,behavior:reduce?'instant':'smooth'})
  function choose(i){
@@ -45,8 +48,7 @@ export function journey(root,controller,reduce,select,intro){
   craftPan=Math.max(0,craft.offsetHeight-h)
   rest=Math.round(h*.54)
   bridge=Math.round(h*(reduce?.42:1))
-  total=arrival+craftPan+rest+bridge
-  track.style.height=h+(chosen===2?total:arrival)+'px'
+
   // Layout offsets exclude scroll, hover and idle transforms.
   metrics=products.map((el,i)=>{
    const slot=slots[i],panel=panels[i]
@@ -62,6 +64,9 @@ export function journey(root,controller,reduce,select,intro){
     featureScale:Math.min(w*(stack&&innerHeight>480?.78:.45)/width,h*(stack?.34:.64)/height),
     panelTop:shelves.offsetTop+panel.offsetTop,panelHeight:panel.offsetHeight}
   })
+  const measured=materials.measure(arrival+craftPan+rest,bridge,metrics[0])
+  materialArrival=measured.arrival;total=measured.total
+  track.style.height=h+(chosen===2?total:arrival)+'px'
   const art=metrics[2]
   const size=Math.min(space.offsetWidth*.98/art.width,space.offsetHeight*.86/art.height)
   display={lineHeights:craftLines.map(line=>line.offsetHeight),spaceWidth:space.offsetWidth,size,x:space.offsetLeft+(space.offsetWidth-size*art.width)/2,
@@ -76,6 +81,14 @@ export function journey(root,controller,reduce,select,intro){
   section.inert=stage!=='cards'
   handoff.inert=stage!=='feature'
   craft.inert=stage!=='craft'
+  materials.wrap.inert=stage!=='materials'
+  if(stage==='materials'&&controller.current?.focusMaterial){
+   materials.action.focus({preventScroll:true})
+   controller.current.focusMaterial=false
+  }
+  if(stage!=='materials'&&root.dataset.switching){
+   products[0].querySelector('.hover').getAnimations().forEach(a=>a.cancel())
+  }
   if(stage==='craft'&&focusCraft){
    actions.querySelector('button').focus({preventScroll:true})
    focusCraft=false
@@ -102,16 +115,17 @@ export function journey(root,controller,reduce,select,intro){
   if(px<travel+overflow+hold-2&&previous>px&&chosen!==2)choose(2)
   const crafts=chosen===2
   const offset=crafts?Math.min(craftPan,Math.max(0,px-arrival)):0
-  const next=crafts?phase(px,arrival+craftPan+rest,total):0
+  const ware=materials.render(px,crafts,metrics[0])
+  const {next,end,match}=ware
   const entering=crafts?phase(out,.12,.96):out
-  const leaving=phase(next,0,.72)
+  const leaving=phase(next,0,.31)
   if(px>1&&intro.progress()<1)intro.progress(1)
   previous=px
-  changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out<.96?'travel':!crafts?'feature':next<.035?'craft':next>.98?'materials':'travel')
+  changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out<.96?'travel':!crafts?'feature':next<.035?'craft':next<.93?'travel':end<.025?'materials':end>.97?'size':'travel')
   const lift=reduce?0:phase(p,.18,.43),land=phase(p,reduce?.15:.43,.87)
   const fade=phase(p,.39,.61),away=phase(p,0,.22)
   const idle=(1-phase(p,0,.19)+phase(p,.86,1))*(1-out)
-  root.style.setProperty('--motion',idle)
+  root.style.setProperty('--motion',idle+phase(next,.85,1)*(1-phase(end,0,.2)))
   show(copy,1-away)
   copy.style.transform=translate(0,reduce?0:-h*.31*away)
   base.style.opacity=1-phase(p,.16,.43)
@@ -120,16 +134,16 @@ export function journey(root,controller,reduce,select,intro){
   leaves.style.translate='0 '+(reduce?0:-h*.17*away)+'px'
   if(intro.progress()===1)show(leaves,1-away)
   show(background,1-fade)
-  show(section,fade)
+  show(section,fade*(1-phase(next,0,.44)))
   section.style.transform=translate(0,-pan)
   const title=phase(p,.49,.7)
   lines.forEach((line,i)=>line.style.transform=translate(0,reduce?0:(1-phase(p,.48+i*.035,.68+i*.035))*90))
   editorial.style.opacity=title*(1-out)
   show(handoff,crafts?0:phase(out,.48,1))
   const reveal=crafts?phase(out,.31,.65):0
-  show(craft,reveal*(1-phase(next,.58,1)))
+  show(craft,reveal*(1-phase(next,.17,.51)))
   craft.style.transform=translate(0,-offset)
-  root.style.backgroundColor='rgb('+mix(20,28,next)+' '+mix(44,61,next)+' '+mix(29,39,next)+')'
+
   const storyIn=phase(out,.4,.7)*(1-leaving)
   show(kicker,storyIn)
   story.style.transform=translate(reduce?0:-w*.09*leaving,0)
@@ -146,16 +160,7 @@ export function journey(root,controller,reduce,select,intro){
   picker.style.transform=translate(reduce?0:w*.06*(1-pickIn+leaving),0)
   streak.style.opacity=reduce?0:Math.sin(Math.PI*phase(out,.31,.91))
   streak.style.transform=translate(display.spaceWidth*(out*1.5-.55),0)
-  const art=metrics[2],wood=metrics[0]
-  const match=phase(next,.08,.67),finish=phase(next,.58,1)
-  // Align the two round plates before the brassware clears the scene.
-  const radius=Math.min(w*.19,h*.235)
-  const plateX=w*.5,plateY=h*.41
-  function platePose(m,cx,cy,ratio){
-   const scale=radius/(m.width*ratio)
-   return {scale,x:plateX-m.width*scale*cx,y:plateY-m.height*scale*cy}
-  }
-  const metal=platePose(art,.72,.306,.23),timber=platePose(wood,.485,.41,.318)
+  const metal=ware.align(metrics[2],.72,.306,.23)
    metrics.forEach((m,i)=>{
    const panel=panels[i],selected=i===chosen
    const appear=phase(p,.5+i*.025,.76+i*.025)
@@ -180,21 +185,24 @@ export function journey(root,controller,reduce,select,intro){
     if(next>0){
      scale=mix(scale,metal.scale,match)
      x=mix(x,metal.x,match);y=mix(y,metal.y,match)
-     opacity=1-phase(next,.44,.72)
+     opacity=1-phase(next,.34,.48)
     }
    }else if(crafts&&i===0&&next>0){
-    const endScale=Math.min(w*(stack?.78:.44)/m.width,h*.61/m.height)
-    scale=mix(timber.scale,endScale,finish)
-    x=mix(timber.x,(w-m.width*endScale)*.5,finish)
-    y=mix(timber.y,(h-m.height*endScale)*.5,finish)
-    opacity=phase(next,.49,.78)
+    scale=ware.scale;x=ware.x;y=ware.y
+    opacity=phase(next,.28,.43)
    }else if(selected){
     x=mix(x,w*(stack?(innerHeight>480?.5:.27):.714)-(m.width/2)*m.featureScale,out)
     y=mix(y,h*(stack&&innerHeight>480?.29:.5)-m.height*m.featureScale/2,out)
    }else y+=h*leave*.42
    products[i].style.transform=translate(x-m.x-m.width/2,y-m.y)+' scale('+scale+')'
    products[i].style.opacity=opacity
-   products[i].style.clipPath=next>0&&i===0&&next<.8?'inset(0 '+100*(1-phase(next,.46,.79))+'% 0 0)':'none'
+   let clip='none'
+   if(i===2&&next>0)clip='circle('+mix(120,26,phase(next,.08,.32))+'% at 72% 30.6%)'
+   if(i===0&&next>0){
+    const open=phase(next,.27,.45)
+    clip='circle('+mix(37*open+53*phase(next,.49,.73),36,phase(end,.21,.94))+'% at 48.9% 41%)'
+   }
+   products[i].style.clipPath=clip
   })
  }
  measure()
@@ -204,7 +212,13 @@ export function journey(root,controller,reduce,select,intro){
  const trigger=animation.scrollTrigger
  controller.current={
   open(keyboard){this.focusCards=keyboard;moveTo(travel)},
+  materials(keyboard=false){
+   this.focusMaterial=keyboard
+   choose(2)
+   moveTo(materialArrival)
+  },
   visit(i,keyboard){
+   if(i===0){this.materials(keyboard);return}
    this.focusFeature=keyboard&&i!==2
    focusCraft=keyboard&&i===2
    choose(i)
@@ -232,6 +246,8 @@ export function journey(root,controller,reduce,select,intro){
   if(bounds.bottom>frame.bottom-12)moveTo(arrival+craftPan)
   else if(bounds.top<frame.top+8)moveTo(arrival)
  }
+ const onMaterialFocus=e=>materials.ensureVisible(e,moveTo)
+ materials.wrap.addEventListener('focusin',onMaterialFocus)
  craft.addEventListener('focusin',keepVisible)
  function openCrafts(){controller.current.visit(2,true)}
  window.addEventListener('open-crafts',openCrafts)
@@ -240,6 +256,7 @@ export function journey(root,controller,reduce,select,intro){
  render()
  return ()=>{
   alive=false
+  materials.wrap.removeEventListener('focusin',onMaterialFocus)
   craft.removeEventListener('focusin',keepVisible)
   window.removeEventListener('open-crafts',openCrafts)
   trigger.kill();animation.kill()
