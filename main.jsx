@@ -15,7 +15,7 @@ const captions={tableware:'Natural Dining', spices:'Indian Flavours', handicraft
 const masks=new WeakMap()
 // Ignore transparent padding, especially between the two groups of brassware.
 function productAt(root,x,y){
- for(const img of root.querySelectorAll('#spices .item,#tableware .item,#handicrafts img')){
+ for(const img of root.querySelectorAll('#spices .item,#tableware .item,#handicrafts .item')){
   const rect=img.getBoundingClientRect()
   if(!img.naturalWidth||x<rect.left||x>=rect.right||y<rect.top||y>=rect.bottom)continue
   if(!masks.has(img)){
@@ -36,8 +36,7 @@ function Product({name,active,select}){
  return <div id={name} className="product" data-flip-id={name} data-active={active===name} tabIndex={0} role="group" aria-label={name+' — '+captions[name]}
  onFocus={()=>select(name)} onBlur={()=>select(null)}>
  <div className="arrival"><div className="parallax"><div className="hover"><div className="float">
- {name==='handicrafts' && <img className="jars" src="display/jars.png" alt=""/>}
- <img className="item" src={'display/'+name+'.png'} alt={name==='tableware'?'Eco-friendly plates, cups and bowls':name==='spices'?'Indian chilli, turmeric, pepper and whole spices':'Ornate brass elephant and traditional metalwork'}/>
+ <img className="item" src={'display/'+name+'.png?v=2'} alt={name==='tableware'?'Eco-friendly plates, cups and bowls':name==='spices'?'Indian chilli, turmeric, pepper and whole spices':'Ornate brass elephant and traditional metalwork'}/>
 
  <div className="caption" aria-hidden="true"><span>{captions[name]}</span><strong>{name}</strong></div>
  </div></div></div></div></div>

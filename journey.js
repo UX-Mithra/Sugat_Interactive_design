@@ -18,9 +18,9 @@ export function journey(root,controller,reduce,select,intro){
  const one=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s))
  const track=root.parentElement,copy=one('.copy'),background=one('.backdrop'),leaves=one('.leaves')
  const section=one('.discovery'),handoff=one('.handoff'),panels=all('.panel'),products=all('.product')
- const targets=all('.destination'),jars=one('.jars'),slots=all('.slot'),details=all('.details')
+ const targets=all('.destination'),slots=all('.slot'),details=all('.details')
  const lines=all('.editorial b,.editorial em'),shelves=one('.shelves'),base=one('.base')
- const floats=all('.hover'),arrows=all('.explore'),shadows=all('.shadow')
+ const arrows=all('.explore'),shadows=all('.shadow')
  const values=one('.values'),editorial=one('.editorial')
  let w,h,stack,travel,overflow,hold,exit,total,metrics,chosen=2,previous,stage
  const progress={px:0}
@@ -39,22 +39,17 @@ export function journey(root,controller,reduce,select,intro){
   track.style.height=h+total+'px'
   // Layout offsets exclude scroll, hover and idle transforms.
   metrics=products.map((el,i)=>{
-   const item=el.querySelector('.item'),slot=slots[i],panel=panels[i]
+   const slot=slots[i],panel=panels[i]
    const width=el.offsetWidth,height=el.offsetHeight
    const x=el.offsetLeft-width/2,y=el.offsetTop
-   const jarX=i===2?width-item.offsetWidth-jars.offsetWidth*.88:0
-   const jarY=i===2?height-jars.offsetHeight-height*.04-jars.offsetTop:0
-   const left=i===2?jarX:0
-   const group=width-left
-   const scale=Math.min(slot.offsetWidth/group,slot.offsetHeight/height)
+   const scale=Math.min(slot.offsetWidth/width,slot.offsetHeight/height)
    const cx=shelves.offsetLeft+panel.offsetLeft+slot.offsetLeft+slot.offsetWidth/2
    const bottom=shelves.offsetTop+panel.offsetTop+slot.offsetTop+slot.offsetHeight
    const cy=stack?bottom-slot.offsetHeight*.55:bottom-height*scale/2
    slot.style.setProperty('--ground',(cy+height*scale/2-bottom)+'px')
-   floats[i].style.transformOrigin=(left+group/2)+'px 50%'
-   return {x,y,width,height,left,group,scale,cx,cy,jarX,jarY,
-    liftX:x+(i===1?-.05*w:0),liftY:y-h*(stack?.1:.095),
-    featureScale:Math.min(w*(stack&&innerHeight>480?.78:.45)/group,h*(stack?.34:.64)/height),
+   return {x,y,width,height,scale,cx,cy,
+    liftY:y-h*(stack?.1:.095),
+    featureScale:Math.min(w*(stack&&innerHeight>480?.78:.45)/width,h*(stack?.34:.64)/height),
     panelTop:shelves.offsetTop+panel.offsetTop,panelHeight:panel.offsetHeight}
   })
  }
@@ -106,8 +101,7 @@ export function journey(root,controller,reduce,select,intro){
   lines.forEach((line,i)=>line.style.transform=translate(0,reduce?0:(1-phase(p,.48+i*.035,.68+i*.035))*90))
   editorial.style.opacity=title*(1-out)
   show(handoff,phase(out,.48,1))
-  const join=phase(p,.19,.54)
-  metrics.forEach((m,i)=>{
+   metrics.forEach((m,i)=>{
    const panel=panels[i],selected=i===chosen
    const appear=phase(p,.5+i*.025,.76+i*.025)
    const leave=selected?phase(out,.12,.85):phase(out,0,.7)
@@ -118,19 +112,14 @@ export function journey(root,controller,reduce,select,intro){
    details[i].style.transform=translate(0,reduce?0:16*(1-reveal))
    show(arrows[i],phase(p,.86+i*.02,.96+i*.02))
    const scale=mix(mix(1,m.scale,land),m.featureScale,selected?out:0)
-   let x=mix(mix(m.x,m.liftX,lift),m.cx-(m.left+m.group/2)*m.scale,land)
+   let x=mix(m.x,m.cx-(m.width/2)*m.scale,land)
    let y=mix(mix(m.y,m.liftY,lift),m.cy-m.height*m.scale/2,land)-pan
    if(selected){
-    x=mix(x,w*(stack?(innerHeight>480?.5:.27):.714)-(m.left+m.group/2)*m.featureScale,out)
+    x=mix(x,w*(stack?(innerHeight>480?.5:.27):.714)-(m.width/2)*m.featureScale,out)
     y=mix(y,h*(stack&&innerHeight>480?.29:.5)-m.height*m.featureScale/2,out)
    }else y+=h*leave*.42
    products[i].style.transform=translate(x-m.x-m.width/2,y-m.y)+' scale('+scale+')'
    products[i].style.opacity=selected?1:1-leave
-   if(i===2){
-    // The two jars clear the tray on a shallow arc before joining the brassware.
-    const arc=reduce?0:Math.sin(Math.PI*join)*Math.min(h*.245,m.height*.76)
-    jars.style.transform=translate(m.jarX*join,m.jarY*join-arc)
-   }
   })
  }
  measure()
