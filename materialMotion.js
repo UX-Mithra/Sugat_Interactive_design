@@ -50,7 +50,9 @@ export function materialMotion(root,reduce){
   })
   visible(texture,phase(depart,.3,.96))
   texture.style.clipPath='circle('+(depart*85)+'% at 50% 50%)'
-  visible(rings,phase(t,.24,.6)*(1-phase(depart,.08,.55)))
+  const plateReveal=phase(t,.24,.54)
+  visible(rings,plateReveal*(1-phase(depart,.79,1)))
+  rings.style.setProperty('--guides',1-phase(depart,.08,.55))
   rings.style.setProperty('--draw',1-phase(t,.24,.8))
   texture.inert=depart<.94
   const offset=enabled?Math.max(0,Math.min(pan,px-arrival)):0
@@ -104,7 +106,7 @@ export function materialMotion(root,reduce){
 
   const green=phase(next,.11,.68)
   root.style.backgroundColor='rgb('+[mix(mix(20,28,green),20,end),mix(mix(44,61,green),44,end),mix(mix(29,39,green),29,end)].join(' ')+')'
-  return {next,end,interactive:t>=.92&&depart<.025,match,align,scale,x,y,cx,cy,r}
+  return {next,end,plateReveal,interactive:t>=.92&&depart<.025,match,align,scale,x,y,cx,cy,r}
  }
  function ensureVisible(e,moveTo){
   if(!pan||!e.target.matches(':focus-visible'))return

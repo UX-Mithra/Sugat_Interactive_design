@@ -12,6 +12,7 @@ export default function Size({material,controller}){
  const dialog=useRef(),draft=useRef()
  const [preview,setPreview]=useState(null)
  const index=material.name==='Sal Leaf'?0:1
+ const plate=index?'bagassePlate':'salPlate'
  const {size,quantity}=choices[index]
  const update=patch=>setChoices(old=>old.map((s,i)=>index===i?{...s,...patch}:s))
  const label=dimension(size)
@@ -38,7 +39,7 @@ export default function Size({material,controller}){
     {index===1&&<small>Bagasse sizes are subject to confirmation.</small>}
    </div>
    <div className="sizePreview" data-step="">
-    <div key={index+'-'+size} className={'sizeThumb '+(index?'bagasseThumb':size===3.5?'salBowl':'salPlate')}/>
+    <div key={index+'-'+size} className={'sizeThumb '+(!index&&size===3.5?'salBowl':plate)}/>
     <div aria-live="polite"><strong>{name}, {label}</strong><span>Ø {size===12?'292.1–304.8':Number((size*25.4).toFixed(2))} mm</span></div>
     <div className="quantity"><label htmlFor="pieces">Quantity (ctn)</label>
      <div><button aria-label="Decrease quantity" disabled={Number(quantity)<=1} onClick={()=>update({quantity:String(Number(quantity)-1)})}>−</button>
@@ -51,6 +52,7 @@ export default function Size({material,controller}){
   </div>
  </section>
  <div className="measureDial" aria-hidden="true">
+  <div className={'platePhoto '+plate}/>
   <svg viewBox="0 0 240 240">
    <circle r="114" cx="120" cy="120" strokeDasharray="1 3"/>
    <circle r="109" cx="120" cy="120" pathLength="1" className="drawGuide"/>
@@ -63,7 +65,7 @@ export default function Size({material,controller}){
   </svg>
   <div key={label} className="dialLabel" style={{fontSize:size===12?'11cqw':size===3.5?'9cqw':'15cqw'}}>{label}<span>Diameter</span></div>
  </div>
- <div className={'sizeTexture '+material.detail}>
+ <div className={'sizeTexture '+plate}>
   <button onClick={()=>controller.current.size()}>↑ Back to sizes</button>
  </div>
  {createPortal(<dialog className="craftDialog" ref={dialog} aria-labelledby="sizeRequest">

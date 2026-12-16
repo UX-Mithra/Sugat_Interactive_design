@@ -190,7 +190,7 @@ export function journey(root,controller,reduce,select,intro){
     }
    }else if(crafts&&i===0&&next>0){
     scale=ware.scale;x=ware.x;y=ware.y
-    opacity=phase(next,.28,.43)
+    opacity=phase(next,.28,.43)*(1-ware.plateReveal)
    }else if(selected){
     x=mix(x,w*(stack?(innerHeight>480?.5:.27):.714)-(m.width/2)*m.featureScale,out)
     y=mix(y,h*(stack&&innerHeight>480?.29:.5)-m.height*m.featureScale/2,out)
