@@ -8,22 +8,26 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import './style.css'
 import './discovery.css'
 import Discovery from './Discovery.jsx'
+import {CraftArt, Showcase, useCraft, artSource} from './Craft.jsx'
 import {journey} from './journey.js'
 gsap.registerPlugin(ScrollTrigger)
 const names=['tableware','spices','handicrafts']
 const captions={tableware:'Natural Dining', spices:'Indian Flavours', handicrafts:'Artisan Craft'}
 const masks=new WeakMap()
+const craftPixels=new Image()
+craftPixels.src=artSource
 // Ignore transparent padding, especially between the two groups of brassware.
 function productAt(root,x,y){
  for(const img of root.querySelectorAll('#spices .item,#tableware .item,#handicrafts .item')){
   const rect=img.getBoundingClientRect()
-  if(!img.naturalWidth||x<rect.left||x>=rect.right||y<rect.top||y>=rect.bottom)continue
+  const source=img.tagName==="svg"?craftPixels:img
+  if(!source.naturalWidth||x<rect.left||x>=rect.right||y<rect.top||y>=rect.bottom)continue
   if(!masks.has(img)){
    const canvas=document.createElement('canvas')
    canvas.width=256
    canvas.height=128
    const ctx=canvas.getContext('2d')
-   ctx.drawImage(img,0,0,256,128)
+   ctx.drawImage(source,0,0,256,128)
    masks.set(img,ctx.getImageData(0,0,256,128).data)
   }
   const col=Math.floor((x-rect.left)*256/rect.width)
@@ -32,11 +36,11 @@ function productAt(root,x,y){
  }
  return null
 }
-function Product({name,active,select}){
+function Product({name,active,select,craft}){
  return <div id={name} className="product" data-flip-id={name} data-active={active===name} tabIndex={0} role="group" aria-label={name+' — '+captions[name]}
  onFocus={()=>select(name)} onBlur={()=>select(null)}>
  <div className="arrival"><div className="parallax"><div className="hover"><div className="float">
- <img className="item" src={'display/'+name+'.png?v=2'} alt={name==='tableware'?'Eco-friendly plates, cups and bowls':name==='spices'?'Indian chilli, turmeric, pepper and whole spices':'Ornate brass elephant and traditional metalwork'}/>
+ {name==="handicrafts"?<CraftArt {...craft}/>:<img className="item" src={'display/'+name+'.png?v=2'} alt={name==='tableware'?'Eco-friendly plates, cups and bowls':'Indian chilli, turmeric, pepper and whole spices'}/>}
 
  <div className="caption" aria-hidden="true"><span>{captions[name]}</span><strong>{name}</strong></div>
  </div></div></div></div></div>
@@ -48,6 +52,7 @@ function Values(){
  {[<path d="M6 24C0 7 18 10 28 3Q29 30 8 25M3 29Q10 20 21 13"/>,<><circle cx="16" cy="12" r="9"/><path d="m12 12 3 3 5-6M10 19 6 29l6-2 3 3 2-9m4-2 5 10-6-2-2 3-2-6"/></>,<><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M6 8q10 5 20 0M6 24q10-5 20 0"/></>][i]}</svg>{label}</div>)}</div>
 }
 function Hero(){
+ const craft=useCraft()
  const [active,select]=useState(null)
  const scene=useRef(),scroll=useRef(),[paused,pause]=useState(false)
  useLayoutEffect(()=>{
@@ -100,10 +105,12 @@ function Hero(){
  <p>Eco-friendly tableware, authentic spices, and traditional handicrafts — thoughtfully sourced from India.</p>
  <div className="action"><button onPointerMove={e=>{if(e.pointerType==='mouse'&&!paused){const b=e.currentTarget,r=b.getBoundingClientRect();b.style.translate=(e.clientX-r.left-r.width/2)*.045+'px '+(e.clientY-r.top-r.height/2)*.12+'px'}}} onPointerLeave={e=>e.currentTarget.style.translate=''} onClick={e=>scroll.current.open(e.detail===0)}>Explore Our Products <span>→</span></button></div></div>
  <div className="base">{names.map(n=><div key={n} data-active={active===n} className={'shadow '+n}/>)}<Values/></div>
- {names.map(n=><Product active={active} select={select} name={n} key={n}/>)}
+ {names.map(n=><Product craft={craft} active={active} select={select} name={n} key={n}/>)}
 
  <button className="pause" aria-label={paused?'Resume motion':'Pause motion'} onClick={()=>{pause(!paused)}}>{paused?'▶':'Ⅱ'}</button>
  <Discovery controller={scroll}/>
+ <Showcase craft={craft} controller={scroll}/>
+ {craft.modal}
  </main></div>
 }
 createRoot(document.getElementById('root')).render(<><Header/><Hero/></>)

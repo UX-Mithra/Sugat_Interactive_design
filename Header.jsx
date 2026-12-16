@@ -36,6 +36,7 @@ export default function Header(){
   setQuery('')
   if(links[name]){
    setPanel('')
+   if(links[name]==='handicrafts'){window.dispatchEvent(new Event('open-crafts'));return}
    document.getElementById(links[name]).focus({preventScroll:true})
    window.scrollTo(0,0)
   }else setPanel(panel===name?'':name)

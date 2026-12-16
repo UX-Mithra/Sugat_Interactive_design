@@ -1,6 +1,6 @@
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
-import {collections} from './Discovery.jsx'
+
 
 const mix=(a,b,t)=>a+(b-a)*t
 const clamp=t=>Math.max(0,Math.min(1,t))
@@ -23,10 +23,16 @@ export function journey(root,controller,reduce,select,intro){
  const arrows=all('.explore'),shadows=all('.shadow')
  const values=one('.values'),editorial=one('.editorial')
  let w,h,stack,travel,overflow,hold,exit,total,metrics,chosen=2,previous,stage
+ const craft=one('.showcase'),space=one('.craftSpace'),picker=one('.craftPicker')
+ const story=one('.craftStory'),craftLines=all('.craftStory b,.craftStory em')
+ const streak=one('.craftLight'),floor=one('.craftFloor'),actions=one('.craftActions')
+ const description=one('.craftStory p'),kicker=one('.craftStory .craftKicker')
+ let arrival,craftPan,rest,bridge,display,focusCraft=false
  const progress={px:0}
  const moveTo=top=>window.scrollTo({top,behavior:reduce?'instant':'smooth'})
  function choose(i){
   chosen=i
+  if(arrival)track.style.height=h+(chosen===2?total:arrival)+'px'
   targets.forEach((target,j)=>target.hidden=i!==j)
  }
  choose(2)
@@ -35,8 +41,12 @@ export function journey(root,controller,reduce,select,intro){
   travel=reduce?Math.round(h*.46):Math.round(h*1.55)
   overflow=Math.max(0,section.offsetHeight-h)
   hold=Math.round(h*.34);exit=Math.round(h*(reduce?.38:.9))
-  total=travel+overflow+hold+exit
-  track.style.height=h+total+'px'
+  arrival=travel+overflow+hold+exit
+  craftPan=Math.max(0,craft.offsetHeight-h)
+  rest=Math.round(h*.54)
+  bridge=Math.round(h*(reduce?.42:1))
+  total=arrival+craftPan+rest+bridge
+  track.style.height=h+(chosen===2?total:arrival)+'px'
   // Layout offsets exclude scroll, hover and idle transforms.
   metrics=products.map((el,i)=>{
    const slot=slots[i],panel=panels[i]
@@ -52,6 +62,11 @@ export function journey(root,controller,reduce,select,intro){
     featureScale:Math.min(w*(stack&&innerHeight>480?.78:.45)/width,h*(stack?.34:.64)/height),
     panelTop:shelves.offsetTop+panel.offsetTop,panelHeight:panel.offsetHeight}
   })
+  const art=metrics[2]
+  const size=Math.min(space.offsetWidth*.98/art.width,space.offsetHeight*.86/art.height)
+  display={lineHeights:craftLines.map(line=>line.offsetHeight),spaceWidth:space.offsetWidth,size,x:space.offsetLeft+(space.offsetWidth-size*art.width)/2,
+   y:space.offsetTop+(space.offsetHeight-size*art.height)/2}
+  floor.style.top=(space.offsetHeight+art.height*size)/2-space.offsetHeight*.045+'px'
  }
  function changeStage(next){
   if(next===stage)return
@@ -60,6 +75,11 @@ export function journey(root,controller,reduce,select,intro){
   copy.inert=stage!=='hero'
   section.inert=stage!=='cards'
   handoff.inert=stage!=='feature'
+  craft.inert=stage!=='craft'
+  if(stage==='craft'&&focusCraft){
+   actions.querySelector('button').focus({preventScroll:true})
+   focusCraft=false
+  }
   products.forEach(el=>el.tabIndex=stage==='hero'?0:-1)
   highlight(-1)
   if(stage!=='hero')gsap.set(all('.parallax'),{x:0,y:0})
@@ -78,11 +98,16 @@ export function journey(root,controller,reduce,select,intro){
  function render(){
   if(!metrics)return
   const px=progress.px,p=clamp(px/travel),pan=Math.min(overflow,Math.max(0,px-travel))
-  const out=phase(px,travel+overflow+hold,total)
-  if(px>1&&intro.progress()<1)intro.progress(1)
+  const out=phase(px,travel+overflow+hold,arrival)
   if(px<travel+overflow+hold-2&&previous>px&&chosen!==2)choose(2)
+  const crafts=chosen===2
+  const offset=crafts?Math.min(craftPan,Math.max(0,px-arrival)):0
+  const next=crafts?phase(px,arrival+craftPan+rest,total):0
+  const entering=crafts?phase(out,.12,.96):out
+  const leaving=phase(next,0,.72)
+  if(px>1&&intro.progress()<1)intro.progress(1)
   previous=px
-  changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out>.96?'feature':'travel')
+  changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out<.96?'travel':!crafts?'feature':next<.035?'craft':next>.98?'materials':'travel')
   const lift=reduce?0:phase(p,.18,.43),land=phase(p,reduce?.15:.43,.87)
   const fade=phase(p,.39,.61),away=phase(p,0,.22)
   const idle=(1-phase(p,0,.19)+phase(p,.86,1))*(1-out)
@@ -100,7 +125,37 @@ export function journey(root,controller,reduce,select,intro){
   const title=phase(p,.49,.7)
   lines.forEach((line,i)=>line.style.transform=translate(0,reduce?0:(1-phase(p,.48+i*.035,.68+i*.035))*90))
   editorial.style.opacity=title*(1-out)
-  show(handoff,phase(out,.48,1))
+  show(handoff,crafts?0:phase(out,.48,1))
+  const reveal=crafts?phase(out,.31,.65):0
+  show(craft,reveal*(1-phase(next,.58,1)))
+  craft.style.transform=translate(0,-offset)
+  root.style.backgroundColor='rgb('+mix(20,28,next)+' '+mix(44,61,next)+' '+mix(29,39,next)+')'
+  const storyIn=phase(out,.4,.7)*(1-leaving)
+  show(kicker,storyIn)
+  story.style.transform=translate(reduce?0:-w*.09*leaving,0)
+  craftLines.forEach((line,i)=>{
+   const t=phase(out,.4+i*.045,.64+i*.045)
+   line.style.transform=translate(0,stack||reduce?0:display.lineHeights[i]*(1-t))
+   line.style.opacity=t*(1-leaving)
+  })
+  show(description,phase(out,.56,.81)*(1-leaving))
+  show(actions,phase(out,.65,.89)*(1-leaving))
+  const pickIn=phase(out,.52,.82)
+  picker.style.setProperty('--line',pickIn)
+  show(picker,pickIn*(1-leaving))
+  picker.style.transform=translate(reduce?0:w*.06*(1-pickIn+leaving),0)
+  streak.style.opacity=reduce?0:Math.sin(Math.PI*phase(out,.31,.91))
+  streak.style.transform=translate(display.spaceWidth*(out*1.5-.55),0)
+  const art=metrics[2],wood=metrics[0]
+  const match=phase(next,.08,.67),finish=phase(next,.58,1)
+  // Align the two round plates before the brassware clears the scene.
+  const radius=Math.min(w*.19,h*.235)
+  const plateX=w*.5,plateY=h*.41
+  function platePose(m,cx,cy,ratio){
+   const scale=radius/(m.width*ratio)
+   return {scale,x:plateX-m.width*scale*cx,y:plateY-m.height*scale*cy}
+  }
+  const metal=platePose(art,.72,.306,.23),timber=platePose(wood,.485,.41,.318)
    metrics.forEach((m,i)=>{
    const panel=panels[i],selected=i===chosen
    const appear=phase(p,.5+i*.025,.76+i*.025)
@@ -111,15 +166,35 @@ export function journey(root,controller,reduce,select,intro){
    show(details[i],reveal)
    details[i].style.transform=translate(0,reduce?0:16*(1-reveal))
    show(arrows[i],phase(p,.86+i*.02,.96+i*.02))
-   const scale=mix(mix(1,m.scale,land),m.featureScale,selected?out:0)
+   let scale=mix(mix(1,m.scale,land),m.featureScale,selected?out:0)
+   let opacity=selected?1:1-leave
    let x=mix(m.x,m.cx-(m.width/2)*m.scale,land)
    let y=mix(mix(m.y,m.liftY,lift),m.cy-m.height*m.scale/2,land)-pan
-   if(selected){
+   if(crafts&&i===2){
+    // Keep the artwork above the selector as the story scrolls off a short screen.
+    const shrink=stack?Math.min(.48,clamp((offset+12-display.y)/Math.max(1,display.size*m.height))):0
+    const settled=display.size*(1-shrink)
+    scale=mix(mix(1,m.scale,land),settled,entering)
+    x=mix(x,display.x+(display.size-settled)*m.width/2,entering)
+    y=mix(y,display.y+(display.size-settled)*m.height,entering)-offset-(reduce?0:Math.sin(entering*Math.PI)*h*.075)
+    if(next>0){
+     scale=mix(scale,metal.scale,match)
+     x=mix(x,metal.x,match);y=mix(y,metal.y,match)
+     opacity=1-phase(next,.44,.72)
+    }
+   }else if(crafts&&i===0&&next>0){
+    const endScale=Math.min(w*(stack?.78:.44)/m.width,h*.61/m.height)
+    scale=mix(timber.scale,endScale,finish)
+    x=mix(timber.x,(w-m.width*endScale)*.5,finish)
+    y=mix(timber.y,(h-m.height*endScale)*.5,finish)
+    opacity=phase(next,.49,.78)
+   }else if(selected){
     x=mix(x,w*(stack?(innerHeight>480?.5:.27):.714)-(m.width/2)*m.featureScale,out)
     y=mix(y,h*(stack&&innerHeight>480?.29:.5)-m.height*m.featureScale/2,out)
    }else y+=h*leave*.42
    products[i].style.transform=translate(x-m.x-m.width/2,y-m.y)+' scale('+scale+')'
-   products[i].style.opacity=selected?1:1-leave
+   products[i].style.opacity=opacity
+   products[i].style.clipPath=next>0&&i===0&&next<.8?'inset(0 '+100*(1-phase(next,.46,.79))+'% 0 0)':'none'
   })
  }
  measure()
@@ -130,11 +205,10 @@ export function journey(root,controller,reduce,select,intro){
  controller.current={
   open(keyboard){this.focusCards=keyboard;moveTo(travel)},
   visit(i,keyboard){
-   this.focusFeature=keyboard
+   this.focusFeature=keyboard&&i!==2
+   focusCraft=keyboard&&i===2
    choose(i)
-   const target=document.getElementById(collections[i].id+'-showcase')
-   if(target){target.scrollIntoView({behavior:reduce?'instant':'smooth'});return}
-   moveTo(total)
+   moveTo(arrival)
   },
   back(keyboard){this.focusCards=keyboard;moveTo(travel)},
   reveal(i){
@@ -152,11 +226,22 @@ export function journey(root,controller,reduce,select,intro){
  section.addEventListener('pointerleave',clear)
  section.addEventListener('focusin',trackHover)
  section.addEventListener('focusout',clear)
+ function keepVisible(event){
+  if(stage!=='craft'||!craftPan||!event.target.matches(':focus-visible'))return
+  const bounds=event.target.getBoundingClientRect(),frame=root.getBoundingClientRect()
+  if(bounds.bottom>frame.bottom-12)moveTo(arrival+craftPan)
+  else if(bounds.top<frame.top+8)moveTo(arrival)
+ }
+ craft.addEventListener('focusin',keepVisible)
+ function openCrafts(){controller.current.visit(2,true)}
+ window.addEventListener('open-crafts',openCrafts)
  let alive=true
  Promise.all(all('img').map(img=>img.decode().catch(()=>{}))).then(()=>{if(alive)ScrollTrigger.refresh()})
  render()
  return ()=>{
   alive=false
+  craft.removeEventListener('focusin',keepVisible)
+  window.removeEventListener('open-crafts',openCrafts)
   trigger.kill();animation.kill()
   section.removeEventListener('pointerover',trackHover)
   section.removeEventListener('pointerleave',clear)
