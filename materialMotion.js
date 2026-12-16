@@ -65,19 +65,24 @@ export function materialMotion(root,reduce){
   }
   const timber=align(wood,.489,.41,.318)
   const endR=Math.min(stack?w*.323:w*.175,h*.335)
-  const endScale=endR/(wood.width*.318)
+  // Plate centres and radii in source pixels, mapped to the bottom-aligned product layer.
+  const sal=root.dataset.material!=='bagasse'
+  root.style.setProperty('--material-reveal',phase(next,.52,.76))
+  const [pxX,pxY,plateRadius,width,height]=sal?[745,480,225,1671,941]:[724,461,204,1594,987]
+  const cx=.5+(pxX/width-.5)*1.07,cy=1-(height-pxY)/width*1.07*wood.width/wood.height,r=plateRadius/width*1.07
+  const endScale=endR/(wood.width*r)
   const endX=w*(stack?.5:.293),endY=h*(stack?.395:.48)
-  const x=mix(mix(timber.x,pose.x,land),endX-.489*wood.width*endScale,end)
-  const y=mix(mix(timber.y,pose.y,land)-offset,endY-.41*wood.height*endScale,end)
+  const x=mix(mix(timber.x,pose.x,land),endX-cx*wood.width*endScale,end)
+  const y=mix(mix(timber.y,pose.y,land)-offset,endY-cy*wood.height*endScale,end)
   const scale=mix(mix(timber.scale,pose.scale,land),endScale,end)
-  const ringRadius=wood.width*scale*.318
+  const ringRadius=wood.width*scale*r
   rings.style.width=ringRadius*2.4+'px'
-  rings.style.left=x+wood.width*scale*.489+'px'
-  rings.style.top=y+wood.height*scale*.41+'px'
+  rings.style.left=x+wood.width*scale*cx+'px'
+  rings.style.top=y+wood.height*scale*cy+'px'
   rings.style.opacity=phase(end,.48,.96)
   const green=phase(next,.11,.68)
   root.style.backgroundColor='rgb('+[mix(mix(20,28,green),242,end),mix(mix(44,61,green),232,end),mix(mix(29,39,green),206,end)].join(' ')+')'
-  return {next,end,match,align,scale,x,y}
+  return {next,end,match,align,scale,x,y,cx,cy,r}
  }
  function ensureVisible(e,moveTo){
   if(!pan||!e.target.matches(':focus-visible'))return

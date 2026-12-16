@@ -14,8 +14,14 @@
 .textureFrame{position:absolute;inset:0 9% 22%;border-radius:50% 50% 46% 46% / 45% 45% 50% 50%;overflow:hidden;background:#536639;box-shadow:0 0 0 1px #f5efdf44}
 .materialTexture,.textureFrame:after,.rimLight{position:absolute;inset:0}
 .materialTexture,.sample{background-repeat:no-repeat;background-color:#9e763e}
-.leafDetail{background-image:url('/display/tableware.png?v=2');background-size:475% auto;background-position:9% 58%}
-.bowlDetail{background-image:url('/display/tableware.png?v=2');background-size:400% auto;background-position:76% 78%;background-color:#ceae78}
+.leafDetail{background-image:url('/display/sal-leaf.png');background-size:600% auto;background-position:33% 36%;background-color:#4c601c}
+.sample.leafDetail{background-size:280% auto;background-position:39% 47%}
+.materialProduct{position:absolute;bottom:0;left:-3.5%;width:107%;opacity:0;filter:drop-shadow(0 5px 5px #10250d54)}
+main[data-material=bagasse] #tableware .bagasseProduct,main:not([data-material=bagasse]) #tableware .salProduct{opacity:var(--material-reveal,0)}
+#tableware .item{opacity:calc(1 - var(--material-reveal,0))}
+main[data-switching] #tableware :is(.item,.materialProduct){transition:opacity .25s ease}
+.bowlDetail{background-image:url('/display/bagasse.png');background-size:580% auto;background-position:46% 40%;background-color:#dfc8ac}
+.sample.bowlDetail{background-size:265% auto;background-position:42% 40%}
 .materialTexture{animation:uncover .68s ease both}
 .textureFrame:after{content:'';background:linear-gradient(#142c1d14,#142c1d22 35%,#142c1da6)}
 .rimLight{z-index:1;background:linear-gradient(105deg,transparent 38%,#ffe19988 50%,transparent 62%);mix-blend-mode:screen}
@@ -63,6 +69,6 @@ main[data-stage=materials] :is(.leaf,.shadow,.craftPiece,#handicrafts .float,#sp
  .sample{width:48px}
  main[data-stage=materials] .pause{top:5px;bottom:auto}
 }
-.illustration{display:block;margin-top:9px;font:italic 13px Georgia;color:#d8ceaf}
+
 @media(max-width:900px){.materialCenter{margin-bottom:84px}}
 @media(max-height:680px) and (min-width:901px){.materialCenter{margin-top:-55px}}

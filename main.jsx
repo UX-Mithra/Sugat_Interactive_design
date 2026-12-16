@@ -43,6 +43,7 @@ function Product({name,active,select,craft}){
  <div className="arrival"><div className="parallax"><div className="hover"><div className="float">
  {name==="handicrafts"?<CraftArt {...craft}/>:<img className="item" src={'display/'+name+'.png?v=2'} alt={name==='tableware'?'Eco-friendly plates, cups and bowls':'Indian chilli, turmeric, pepper and whole spices'}/>}
 
+ {name==='tableware'&&<><img className="materialProduct salProduct" src="/display/sal-leaf.png" alt="Sal leaf plates, bowls, cups and rectangular trays"/><img className="materialProduct bagasseProduct" src="/display/bagasse.png" alt="Bagasse plates, cups, bowls, compartment trays and takeaway containers"/></>}
  <div className="caption" aria-hidden="true"><span>{captions[name]}</span><strong>{name}</strong></div>
  </div></div></div></div></div>
 }

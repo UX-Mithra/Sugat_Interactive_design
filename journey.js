@@ -200,7 +200,8 @@ export function journey(root,controller,reduce,select,intro){
    if(i===2&&next>0)clip='circle('+mix(120,26,phase(next,.08,.32))+'% at 72% 30.6%)'
    if(i===0&&next>0){
     const open=phase(next,.27,.45)
-    clip='circle('+mix(37*open+53*phase(next,.49,.73),36,phase(end,.21,.94))+'% at 48.9% 41%)'
+    const radius=mix((.32*open+.62*phase(next,.49,.73)),ware.r,phase(end,0,.62))
+    clip='circle('+radius*m.width+'px at '+mix(.489,ware.cx,phase(next,.49,.73))*100+'% '+mix(.41,ware.cy,phase(next,.49,.73))*100+'%)'
    }
    products[i].style.clipPath=clip
   })

@@ -5,8 +5,8 @@ import './materials.css'
 // These collection names come from Sugat's supplied navigation. Detail crops
 // are illustrative, not photographs of the raw materials or verified SKUs.
 const materials=[
- {name:'Sal Leaf',line:'Sal leaf tableware',hint:'Browse shapes and sizes',note:'Explore the Sal Leaf range and request a list of available shapes and sizes.',detail:'leafDetail'},
- {name:'Bagasse',line:'Bagasse tableware',hint:'Explore product options',note:'Explore the Bagasse range and request product specifications for your order.',detail:'bowlDetail'}
+ {name:'Sal Leaf',line:'Sal leaf tableware',hint:'Plates, bowls, cups and trays',note:'Explore round plates, bowls, cups and rectangular trays made from sal leaves.',detail:'leafDetail'},
+ {name:'Bagasse',line:'Bagasse tableware',hint:'Plates, trays and containers',note:'Explore bagasse plates, bowls, cups, compartment trays and takeaway containers.',detail:'bowlDetail'}
 ]
 export default function Materials({controller,scene}){
  const [index,setIndex]=useState(0)
@@ -18,6 +18,7 @@ export default function Materials({controller,scene}){
   selected.current=i
   setIndex(i);setCopied(false)
   const root=scene.current
+  root.dataset.material=i===0?'sal':'bagasse'
   if(root.dataset.stage!=='materials'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
   anim.current?.cancel()
   const layer=root.querySelector('#tableware .hover')
@@ -56,7 +57,7 @@ export default function Materials({controller,scene}){
    </div>
    <div className="materialSlot"><div className="wareShadow"/></div>
    <div className="materialCaption" aria-live="polite"><div key={index}>
-    <h3>{current.name}</h3><p>{current.note}</p><span className="illustration">Illustrative tableware detail</span>
+    <h3>{current.name}</h3><p>{current.note}</p>
    </div></div>
   </div>
   <div className="materialPicker" role="group" aria-label="Choose a tableware material">
