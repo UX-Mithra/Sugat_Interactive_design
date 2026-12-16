@@ -1,0 +1,76 @@
+.sizer{position:absolute;top:0;width:100%;min-height:100%;display:grid;grid-template-columns:51% 43%;column-gap:6%;align-content:center;align-items:center;padding:5cqh 7vw 5cqh 4vw;color:#f5efdf;visibility:hidden;pointer-events:none;font:clamp(13px,1vw,18px)/1.45 system-ui;z-index:4}
+.sizer .sizeIntro,.sizeControls{grid-column:2}
+.sizer h2{font:normal min(5.1vw,8.7cqh)/1 Georgia,serif;letter-spacing:-.045em;margin:1.7cqh 0}
+.sizer h2 span,.sizer h2 b,.sizer h2 em{display:block;font-weight:400}
+.sizer h2 span{overflow:hidden;padding:.09em 0;margin:-.09em 0}
+.sizer h2 em{color:#f4d59d}
+.sizer p{font:inherit;color:#dadacb;max-width:94%;margin:0 0 3cqh;text-wrap:pretty}
+.dialSlot{grid-column:1;grid-row:1/3;width:100%;height:min(45vw,81cqh)}
+.sizer label{display:block;font-weight:500;margin-bottom:9px}
+.sizer :is(button,input){pointer-events:auto;font:inherit;color:inherit;background:transparent;border:1px solid #f5efdf59;border-radius:40px;min-height:44px;text-align:center;transition:background .25s,color .25s,border-color .25s,scale .2s}
+.sizer :focus-visible{outline:2px solid #e9a820;outline-offset:3px}
+.sizer button{padding:0 1.1em}
+.sizer button:hover:enabled{border-color:#e9a820;color:#fed692}
+.sizer button:active:enabled{scale:.96}
+.sizer button:disabled{opacity:.52;cursor:default}
+.sizer button[aria-pressed=true],.sizeActions button:first-child{color:#142c1d;background:#f5efdf}
+.sizer button[aria-pressed=true]:hover,.sizeActions button:first-child:hover{background:#f3c268;color:#142c1d}
+.sizer input{width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.sizer input::placeholder{color:#cacdbf}
+.diameterRow,.sizeActions{display:flex;gap:8px;white-space:nowrap}
+.sizer small{display:block;font:inherit;font-size:.88em;color:#c0c8b8;letter-spacing:0}
+.sizer small:before,.sizer small:after{display:none}
+.sizePreview{display:flex;align-items:center;gap:1em;padding:2.2cqh 0;margin:2.7cqh 0;border-block:1px solid #efe5ce42}
+.sizePreview strong{display:block;font:normal clamp(19px,1.65vw,32px)/1.18 Georgia}
+.sizePreview span{display:block;color:#d9d6c5;margin-top:5px}
+.quantity{margin-left:auto;text-align:center}
+.quantity label{font-size:.9em;margin-bottom:5px}
+.quantity>div{display:flex;border:1px solid #f5efdf59;border-radius:30px;align-items:center}
+.quantity :is(input,button){border:0;padding:0;width:40px}
+.quantity input{width:4em}
+.sizeActions button{padding:0 1.55em;min-height:48px}
+.sizeActions span{display:inline-block;margin-left:.6em;transition:transform .25s}
+.sizeActions button:hover span{transform:translateX(5px)}
+.sizer .changeMaterial{border:none;padding:0;color:#ddc494;margin-top:6px}
+.measureDial,.sizeTexture{position:absolute;visibility:hidden;pointer-events:none;z-index:3}
+.measureDial{aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;container-type:inline-size;background:radial-gradient(circle,#061b0b80 0%,transparent 60%)}
+.measureDial svg{position:absolute;width:100%;fill:none;stroke:#f5efdfaa;stroke-width:.38;overflow:visible}
+.activeGuide,.drawGuide{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.activeGuide{stroke:#f4b434;stroke-width:.85;transition:r .5s ease}
+.guideDot{fill:#e9a820;transition:cy .5s ease}
+.dialLabel{text-align:center;color:#fff7de;text-shadow:0 2px 12px #000;font:normal 10cqw Georgia;animation:uncover .4s ease;overflow-wrap:anywhere;max-width:85%;z-index:1}
+.dialLabel span{display:block;text-transform:uppercase;letter-spacing:.2em;font:600 2.15cqw system-ui}
+.sizeTexture{inset:0;z-index:5;background-size:300% auto;box-shadow:inset 0 0 0 100vmax #102c1c70}
+main[data-stage=size] .float{animation:none}
+main[data-stage=size] .pause{visibility:hidden}
+@media(max-width:900px){
+.sizer{display:flex;flex-direction:column;text-align:center;padding:35px 5vw 24px;justify-content:center;font-size:14px}
+.sizeIntro,.sizeControls{width:min(100%,500px)}
+.sizer h2{font-size:clamp(40px,10vw,58px)}
+.sizer p{margin:0 auto 18px}
+.dialSlot{width:min(79vw,410px);height:min(79vw,410px);margin-bottom:22px}
+.diameterRow,.sizeActions{justify-content:center;gap:5px}
+.sizer button{padding-inline:.75em}
+.sizePreview{gap:6px;text-align:left}
+.quantity button{width:34px;padding:0}
+.quantity input{width:3em}
+.sizer input{font-size:16px}
+.sizeActions{flex-wrap:wrap}
+.sizeTexture{background-size:auto 300%}
+}
+.sizeControls{min-width:0}
+.diameterRow{margin:12px 0;flex-wrap:wrap;gap:6px}
+.diameterRow button{font-weight:600;padding:0 .82em;border-style:dashed;border-width:1.5px}
+.sizeThumb{width:clamp(64px,7.7vw,124px);aspect-ratio:1;flex:none;border-radius:50%;box-shadow:0 0 0 3px #142c1d,0 0 0 4px #eee5c79c;animation:uncover .5s ease;background-repeat:no-repeat}
+.salPlate,.salBowl{background-image:url('/display/sal-leaf.png');background-size:390% auto;background-position:42.8% 51%}
+.salBowl{background-size:465% auto;background-position:52.8% 78%}
+.bagasseThumb{background-image:url('/display/bagasse.png');background-size:408% auto;background-position:44% 44%}
+.measureDial .previewGuide{stroke:#ffda87;stroke-width:1}
+.measureDial{background:radial-gradient(circle,#0a1d12d9 0%,#112717b8 42%,#142c1d85 61%,transparent 62%)}
+.dialLabel{font-weight:bold}
+.dialLabel span{letter-spacing:.16em}
+.sizer .sizeActions button:first-child{background:#e9a820}
+@media(max-width:900px){.diameterRow button{padding:0 .7em}.sizePreview strong{font-size:17px}}
+.sizeTexture button{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);padding:14px 24px;background:#142c1de6;border:1px solid #f5efdf99;color:#f5efdf;font:500 15px system-ui;white-space:nowrap}
+.sizeTexture button:hover{color:#e9a820}
+@media(max-width:430px){.sizePreview{display:grid;grid-template-columns:auto 1fr;text-align:left;column-gap:16px}.quantity{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px}.quantity label{margin:0}.sizeActions button{font-size:13px}.diameterRow button{font-size:13px;padding-inline:.57em}}

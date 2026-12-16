@@ -44,7 +44,6 @@ main[data-switching] #tableware :is(.item,.materialProduct){transition:opacity .
 .materialChoices button:is(:hover,:focus-visible,[aria-pressed=true]) .sample{transform:scale(1.055);box-shadow:0 0 0 3px #1c3d27,0 0 0 4px #e9a820}
 .materialChoices button:is(:hover,:focus-visible) .materialArrow{transform:translate(3px,-3px)}
 .materials .toCraft{color:#f1ce8f;font:500 14px system-ui;min-height:44px;margin-top:14px}
-.sizeRings{position:absolute;pointer-events:none;opacity:0;fill:none;stroke:#795727;stroke-width:.55;z-index:3;transform:translate(-50%,-50%)}
 .rangeOptions{display:flex;gap:12px;margin-bottom:18px}
 .rangeOptions button{border-bottom:1px solid #ffffff66}
 .rangeOptions [aria-pressed=true]{color:#e9a820;border-color:#e9a820}

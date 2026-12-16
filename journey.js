@@ -81,6 +81,7 @@ export function journey(root,controller,reduce,select,intro){
   section.inert=stage!=='cards'
   handoff.inert=stage!=='feature'
   craft.inert=stage!=='craft'
+  materials.sizer.inert=stage!=='size'
   materials.wrap.inert=stage!=='materials'
   if(stage==='materials'&&controller.current?.focusMaterial){
    materials.action.focus({preventScroll:true})
@@ -121,7 +122,7 @@ export function journey(root,controller,reduce,select,intro){
   const leaving=phase(next,0,.31)
   if(px>1&&intro.progress()<1)intro.progress(1)
   previous=px
-  changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out<.96?'travel':!crafts?'feature':next<.035?'craft':next<.93?'travel':end<.025?'materials':end>.97?'size':'travel')
+  changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out<.96?'travel':!crafts?'feature':next<.035?'craft':next<.93?'travel':end<.025?'materials':ware.interactive?'size':'travel')
   const lift=reduce?0:phase(p,.18,.43),land=phase(p,reduce?.15:.43,.87)
   const fade=phase(p,.39,.61),away=phase(p,0,.22)
   const idle=(1-phase(p,0,.19)+phase(p,.86,1))*(1-out)
@@ -212,9 +213,11 @@ export function journey(root,controller,reduce,select,intro){
    onRefreshInit:measure,onRefresh:render}})
  const trigger=animation.scrollTrigger
  controller.current={
+  size(){moveTo(materials.sizePosition())},
   open(keyboard){this.focusCards=keyboard;moveTo(travel)},
   materials(keyboard=false){
    this.focusMaterial=keyboard
+   measure();trigger.refresh()
    choose(2)
    moveTo(materialArrival)
   },
@@ -247,6 +250,8 @@ export function journey(root,controller,reduce,select,intro){
   if(bounds.bottom>frame.bottom-12)moveTo(arrival+craftPan)
   else if(bounds.top<frame.top+8)moveTo(arrival)
  }
+ const onSizeFocus=e=>materials.focusSize(e,moveTo)
+ materials.sizer.addEventListener('focusin',onSizeFocus)
  const onMaterialFocus=e=>materials.ensureVisible(e,moveTo)
  materials.wrap.addEventListener('focusin',onMaterialFocus)
  craft.addEventListener('focusin',keepVisible)
@@ -257,6 +262,7 @@ export function journey(root,controller,reduce,select,intro){
  render()
  return ()=>{
   alive=false
+  materials.sizer.removeEventListener('focusin',onSizeFocus)
   materials.wrap.removeEventListener('focusin',onMaterialFocus)
   craft.removeEventListener('focusin',keepVisible)
   window.removeEventListener('open-crafts',openCrafts)

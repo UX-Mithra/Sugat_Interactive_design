@@ -1,3 +1,4 @@
+import Size from "./Size"
 import React,{useEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import './materials.css'
@@ -72,10 +73,7 @@ export default function Materials({controller,scene}){
    <button className="toCraft" onClick={()=>controller.current.visit(2,true)}>← Indian Handicrafts</button>
   </div>
  </section>
- <svg className="sizeRings" viewBox="0 0 240 240" aria-hidden="true">
-  <circle cx="120" cy="120" r="103"/><circle cx="120" cy="120" r="114" strokeDasharray="1 4"/>
-  {[0,90,180,270].map(a=><path key={a} transform={'rotate('+a+' 120 120)'} d="M120 0v16"/>)}
- </svg>
+ <Size material={current} controller={controller}/>
  {createPortal(<dialog className="craftDialog materialDialog" ref={dialog} aria-labelledby="rangeTitle" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
   <div><button aria-label="Close" className="closeDialog" onClick={()=>dialog.current.close()}>×</button>
    <small>Tableware collections</small><h2 id="rangeTitle">{current.line}</h2>
