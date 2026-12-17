@@ -96,7 +96,6 @@ export function useFinaleMotion(root){
      move(pieces[i],side,point);pieces[i].style.opacity=enter
     }
     node.style.setProperty('--leave',1-(mobile?phase(b,.48,.61):phase(b,.04,.36)))
-    node.style.setProperty('--foot',phase(scrollY+innerHeight,node.offsetHeight+start-q('.footerEdge')[0].offsetHeight,node.offsetHeight+start-1))
    }
    const trigger=ScrollTrigger.create({trigger:node,start:'top bottom',end:'bottom top',onRefresh:measure,onUpdate:draw})
    const observer=new ResizeObserver(()=>{trigger.refresh();measure()})

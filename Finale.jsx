@@ -1,3 +1,5 @@
+import Footer from "./Footer"
+const Sugi=React.lazy(()=>import("./Sugi"))
 import React,{useRef,useState,useEffect} from 'react'
 import {products,categories} from './products'
 import {useFinaleMotion} from './finaleMotion'
@@ -137,6 +139,7 @@ export default function Finale({catalogue,order,topic}){
    </div>
   </section>
   <Inquiry data={data} setData={setData} order={order} spice={picked?selected:null} catalogue={catalogue}/>
-  <div className="footerEdge" aria-hidden="true"><i/></div>
+  <Footer/>
+  <React.Suspense fallback={null}><Sugi data={data} setData={setData} order={order} spice={picked?selected:null} fromOrder={fromOrder}/></React.Suspense>
  </div>
 }

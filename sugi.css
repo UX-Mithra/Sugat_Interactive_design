@@ -1,0 +1,66 @@
+.sugi,.sugiPanel{font:14px/1.46 system-ui;color:#142c1d;--cream:#f5efdf;--pine:#142c1d;--gold:#e9a820}
+.sugi button,.sugi input,.sugi textarea{font:inherit;color:inherit;background:none;padding:0}
+.sugi :focus-visible{outline:3px solid #ae6801;outline-offset:2px}
+.sugiDock{position:fixed;right:24px;bottom:max(25px,env(safe-area-inset-bottom));z-index:9}
+.sugiLaunch{position:relative;display:block;transition:scale .25s,filter .25s;filter:drop-shadow(0 6px 5px #0003)}
+.sugiLaunch img{height:110px;width:auto;margin-inline:-14px;animation:sugiBreathe 7s ease-in-out infinite}
+.sugiLaunch:is(:hover,:focus-visible){scale:1.05;filter:drop-shadow(0 3px 8px #e9a82088)}
+.sugiLaunch:before{content:'';position:absolute;bottom:-3%;left:10%;width:80%;height:12%;border-radius:50%;background:#38280859;filter:blur(6px)}
+.sugiHi,.sugiLaunch span{position:absolute;right:calc(100% + 8px);bottom:55%;width:max-content;max-width:calc(100vw - 118px);padding:12px 18px;background:#fffbf2;box-shadow:0 5px 22px #0e211626;border-radius:17px 17px 3px 17px;text-align:left}
+.sugiHi{padding-right:35px}
+.sugiHi button{position:absolute;top:0;right:0;width:34px;height:34px;font-size:20px}
+.sugiLaunch span{display:none}
+@media(hover:hover){.sugiLaunch:is(:hover,:focus-visible) span{display:block}}
+@keyframes sugiBreathe{50%{transform:translateY(-4px) scale(1.015)}}
+.sugi[data-open=true] .sugiDock,body:has(dialog:not(.sugiPanel)[open]) .sugiDock{visibility:hidden}
+.sugi:is([data-open=true],[data-paused=true]) .sugiLaunch img,body:has(main.paused) .sugiLaunch img{animation-play-state:paused}
+body:has(main[data-stage=hero]) .sugiDock{bottom:64px}
+.sugiCompact{right:6px}
+.sugiCompact .sugiLaunch img{height:60px;margin:0 -9px}
+.sugiPanel{position:fixed;inset:auto 24px calc(22px + var(--lift,0px)) auto;width:min(396px,95vw);height:min(676px,calc(var(--vh,100dvh) - 56px));max-width:none;max-height:none;margin:0;padding:0;border:1px solid #d7a43b75;border-radius:24px;box-shadow:0 12px 70px #06180f52;background:var(--cream);transform-origin:bottom right;overflow:hidden}
+.sugiPanel::backdrop{background:#0e211617}
+.sugiFrame{height:100%;display:flex;flex-direction:column}
+.sugiPanel header,.sugiTools,.sugiPanel form{display:flex;align-items:center;flex:none}
+.sugiPanel header{background:var(--pine);padding:16px 10px;color:var(--cream);border-bottom:2px solid var(--gold);font-size:12px}
+.sugiPanel header img{width:60px}
+.sugiPanel header div{flex:1}
+.sugiPanel header strong{display:block;font:27px Georgia;color:#ffd77a}
+.sugiPanel header button{width:40px;height:44px;font-size:23px}
+.sugiPanel header button:is(:hover,:focus-visible){background:#ffffff24;outline-color:var(--gold)}
+.sugiTools{justify-content:space-between;padding:0 16px;font-size:12px;border-bottom:1px solid #142c1d20}
+.sugiTools button{min-height:42px}
+.sugiTools button:hover{text-decoration:underline}
+.sugiLog{padding:14px 16px 20px;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;position:relative;overflow-wrap:anywhere}
+.sugiNotice{text-align:center;font-size:12px;margin-bottom:16px;color:#56604a}
+.sugiUser,.sugiReply{display:flex;align-items:flex-start;margin:10px 0;gap:4px}
+.sugiReply img{width:38px;margin-left:-7px}
+.sugiUser{justify-content:flex-end}
+.sugiReply div,.sugiUser div{padding:13px 15px;border-radius:2px 18px 18px;background:#fffdf7;max-width:90%}
+.sugiUser div{color:white;background:#016b40;border-radius:18px 2px 18px 18px}
+.sugiHint{padding:6px 0 12px;font-weight:500}
+.sugiOptions{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.sugiLog button,.sugiLog a{font-weight:500;display:block;font-size:13px;padding:9px 13px;min-height:42px;border:1px solid #1c3d2755;transition:.2s;text-align:left}
+.sugiLog button:is(:hover,:focus-visible),.sugiLog .sugiSeed{background:#ffe8af;border-color:#c88c15}
+.sugiSeed{margin-bottom:6px}
+.sugiCard,.sugiReview{border-radius:16px;background:#fffdf8;padding:14px;margin:12px 0;display:grid;gap:6px}
+.sugiCard{grid-template-columns:30% 1fr;align-items:center}
+.sugiCard img{grid-row:span 4}
+.sugiCard strong,.sugiReview strong{font:21px Georgia}
+.sugiCard button,.sugiReview button{border:0;border-top:1px solid #142c1d21;border-radius:0;padding-inline:3px}
+.sugiItem{width:44%;margin:auto}
+.sugiReview button span{display:inline-block;width:28%;text-transform:capitalize;color:#536248}
+.sugiReview .sugiPrimary,.sugiReview a{background:var(--pine);color:white;border-radius:25px;text-align:center;padding:12px}
+.sugiReview .sugiPrimary:hover,.sugiReview .sugiPrimary:focus-visible{color:var(--pine)}
+.sugiReview textarea{resize:vertical;width:100%}
+.sugiPanel form{background:#fffdf8;padding:12px 14px max(12px,env(safe-area-inset-bottom));border-top:1px solid #142c1d20;gap:8px}
+.sugiPanel input{min-width:0;flex:1;padding:12px;font-size:16px;border:0;border-radius:12px}
+.sugiPanel form button{width:44px;height:44px;background:#016b40;color:white;font-size:24px}
+.sugiPanel form button:disabled{opacity:.55;cursor:default}
+@media(max-width:970px){.sugiDock{right:14px;bottom:max(14px,env(safe-area-inset-bottom))}.sugiLaunch img{height:84px}}
+@media(max-width:620px){.sugiPanel{width:100%;height:var(--vh,100dvh);right:0;bottom:var(--lift);border:0;border-radius:0}.sugiPanel header{padding-top:max(env(safe-area-inset-top),10px)}.sugiLaunch img{height:70px;margin-inline:-10px}.sugiCompact{right:1px}.sugiCompact .sugiLaunch img{height:49px}.sugiLog button{min-height:44px}body:has(.finalForm :focus) .sugiDock{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.sugi *{animation:none!important;transition:none!important}}
+@media(max-width:620px){
+ body:has(main[data-stage=hero]) .sugiDock{bottom:max(6px,env(safe-area-inset-bottom));right:58px}
+ body:has(main[data-stage=hero]) .sugiHi{max-width:calc(100vw - 124px);bottom:3px;right:100%;font-size:12px;padding:8px 30px 8px 12px}
+}
+@media(max-height:530px){.sugiPanel header{padding-block:4px}.sugiPanel header img{width:36px}.sugiPanel header strong{font-size:19px}.sugiTools button{min-height:32px}.sugiPanel form{padding-block:4px}}

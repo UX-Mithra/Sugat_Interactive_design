@@ -73,8 +73,6 @@
 .finalDraft>div>div{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .finalDraft a{color:#142c1d}
 body:has(.finalDraft[open]){overflow:hidden}
-.footerEdge{background:linear-gradient(#142c1d,#0e2116);height:14svh;display:grid;place-items:center}
-.footerEdge i{height:1px;width:88%;background:#e9a820a6;transform:scaleX(var(--foot,1))}
 @media(max-width:1100px){
  .spiceShow,.finalInquiry{gap:3vw;padding-inline:4vw}
  .spiceLinks{gap:6px}
