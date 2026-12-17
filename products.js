@@ -1,12 +1,12 @@
 export const categories=['All Products','Tableware','Spices','Handicrafts']
 const entries=[
- ['leaf-plate','Sal Leaf Plate','Round plate with a stitched rim, shown with idli and vada.'],
+ ['leaf-plate','Sal Leaf Plate','Round plate with a stitched rim.'],
  ['leaf-cup','Sal Leaf Cup','A tapered cup with visible leaf veins and a stitched seam.'],
  ['leaf-bowl','Sal Leaf Bowl','A round leaf bowl with raised sides and a stitched edge.'],
  ['leaf-tray','Sal Leaf Tray','A rectangular serving tray with rounded corners and a stitched rim.'],
- ['plate','Round Plate','A round, cream-coloured plate with a raised rim, shown with dosa.'],
+ ['plate','Round Plate','A round, cream-coloured plate with a raised rim.'],
  ['cup','Tapered Cup','A cream-coloured cup with a rolled rim and a narrow base.'],
- ['bowl','Serving Bowl','A deep, round bowl with a wide opening, shown with rice.'],
+ ['bowl','Serving Bowl','A deep, round bowl with a wide opening.'],
  ['divided-tray','Three-compartment Tray','One large serving area and two smaller compartments separate the dishes.'],
  ['turmeric','Turmeric Powder','Finely ground, golden-yellow turmeric.'],
  ['cardamom','Green Cardamom','Whole green cardamom pods with a ridged surface.'],
@@ -25,6 +25,6 @@ const entries=[
 ]
 export const products=entries.map(([id,name,description],i)=>({
  id,name,description,category:categories[i<8?1:i<17?2:3],
- src:'/collection/'+id+'.png',
+ src:'/collection/'+id+'.png'+(i<8?'?v=2':''),
  alternate:id==='pierced-jar'?'/collection/pierced-jar-alt.png':id==='leaf-plate'?'/display/sal-plate.png':null
 }))
