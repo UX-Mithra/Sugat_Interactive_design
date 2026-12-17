@@ -65,7 +65,7 @@ main[data-stage=size] .pause{visibility:hidden}
 .salPlate{background-image:url('/display/sal-plate.png')}
 .bagassePlate{background-image:url('/display/bagasse-plate.png')}
 .platePhoto,.sizeThumb{background-size:155% auto;background-position:51.8% 50%;background-repeat:no-repeat}
-.platePhoto{position:absolute;inset:8.33%;border-radius:50%;filter:drop-shadow(0 6px 12px #03130966)}
+.platePhoto{position:absolute;inset:8.33%;background-position:48.5% 50%;transition:transform .5s ease;border-radius:50%;filter:drop-shadow(0 6px 12px #03130966)}
 .platePhoto:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#091e10ce,#09201066 56%,transparent 71%)}
 .bagassePlate.platePhoto{clip-path:circle(49% at 50% 50%)}
 .bagassePlate.platePhoto:after{background:none}

@@ -4,7 +4,8 @@ import './size.css'
 
 const sizes=[3.5,6,7.5,8.5,10,10.5,12]
 const dimension=n=>(n===12?'11.5–12':n)+'″'
-const radius=n=>104*n/12
+const maxDiameter=sizes[sizes.length-1]
+const radius=n=>104*n/maxDiameter
 const empty=()=>({size:10,quantity:'1'})
 export default function Size({material,controller}){
  const [choices,setChoices]=useState(()=>[empty(),empty()])
@@ -52,7 +53,7 @@ export default function Size({material,controller}){
   </div>
  </section>
  <div className="measureDial" aria-hidden="true">
-  <div className={'platePhoto '+plate}/>
+  <div className={'platePhoto '+plate} style={{transform:'scale('+size/maxDiameter+')'}}/>
   <svg viewBox="0 0 240 240">
    <circle r="114" cx="120" cy="120" strokeDasharray="1 3"/>
    <circle r="109" cx="120" cy="120" pathLength="1" className="drawGuide"/>
