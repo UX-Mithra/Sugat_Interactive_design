@@ -1,3 +1,4 @@
+import Catalogue from './Catalogue.jsx'
 import Materials from './Materials.jsx'
 import Header from "./Header"
 import background from './source/scene.png'
@@ -95,7 +96,7 @@ function Hero(){
   const name=productAt(scene.current,e.clientX,e.clientY)
   select(e.pointerType==='touch' && name===active?null:name)
  }
- return <div className="journey"><main ref={scene} data-active={active||undefined}
+ return <><div className="journey"><main ref={scene} data-active={active||undefined}
  onPointerMove={e=>{if(e.pointerType!=='touch')inspect(e)}}
  onPointerDown={e=>{if(e.pointerType==='touch')inspect(e)}}
  onPointerLeave={e=>{if(e.pointerType!=='touch')select(null)}}
@@ -114,6 +115,6 @@ function Hero(){
  <Showcase craft={craft} controller={scroll}/>
  <Materials controller={scroll} scene={scene}/>
  {craft.modal}
- </main></div>
+ </main></div><Catalogue controller={scroll}/></>
 }
 createRoot(document.getElementById('root')).render(<><Header/><Hero/></>)

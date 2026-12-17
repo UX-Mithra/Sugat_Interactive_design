@@ -1,3 +1,4 @@
+import {catalogueMotion} from './catalogueMotion.js'
 import {materialMotion} from './materialMotion.js'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
@@ -29,11 +30,13 @@ export function journey(root,controller,reduce,select,intro){
  const streak=one('.craftLight'),floor=one('.craftFloor'),actions=one('.craftActions')
  const description=one('.craftStory p'),kicker=one('.craftStory .craftKicker')
  let arrival,craftPan,rest,bridge,display,focusCraft=false
+ const catalogue=catalogueMotion(root,reduce)
  const materials=materialMotion(root,reduce)
  let materialArrival
  const progress={px:0}
  const moveTo=top=>window.scrollTo({top,behavior:reduce?'instant':'smooth'})
  function choose(i){
+  catalogue.cat.hidden=i!==2
   chosen=i
   if(arrival)track.style.height=h+(chosen===2?total:arrival)+'px'
   targets.forEach((target,j)=>target.hidden=i!==j)
@@ -65,7 +68,7 @@ export function journey(root,controller,reduce,select,intro){
     panelTop:shelves.offsetTop+panel.offsetTop,panelHeight:panel.offsetHeight}
   })
   const measured=materials.measure(arrival+craftPan+rest,bridge,metrics[0])
-  materialArrival=measured.arrival;total=measured.total
+  materialArrival=measured.arrival;total=catalogue.measure(measured.total)
   track.style.height=h+(chosen===2?total:arrival)+'px'
   const art=metrics[2]
   const size=Math.min(space.offsetWidth*.98/art.width,space.offsetHeight*.86/art.height)
@@ -117,12 +120,13 @@ export function journey(root,controller,reduce,select,intro){
   const crafts=chosen===2
   const offset=crafts?Math.min(craftPan,Math.max(0,px-arrival)):0
   const ware=materials.render(px,crafts,metrics[0])
+  const inCatalogue=catalogue.render(crafts?px:0,ware.storyView,metrics[0])
   const {next,end,match}=ware
   const entering=crafts?phase(out,.12,.96):out
   const leaving=phase(next,0,.31)
   if(px>1&&intro.progress()<1)intro.progress(1)
   previous=px
-  changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out<.96?'travel':!crafts?'feature':next<.035?'craft':next<.93?'travel':end<.025?'materials':ware.interactive?'size':ware.storyView.ready?'nature':'travel')
+  changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out<.96?'travel':!crafts?'feature':next<.035?'craft':next<.93?'travel':end<.025?'materials':ware.interactive?'size':inCatalogue?'catalogue':ware.storyView.ready?'nature':'travel')
   const lift=reduce?0:phase(p,.18,.43),land=phase(p,reduce?.15:.43,.87)
   const fade=phase(p,.39,.61),away=phase(p,0,.22)
   const idle=(1-phase(p,0,.19)+phase(p,.86,1))*(1-out)
@@ -218,6 +222,7 @@ export function journey(root,controller,reduce,select,intro){
    onRefreshInit:measure,onRefresh:render}})
  const trigger=animation.scrollTrigger
  controller.current={
+  catalogue(){moveTo(catalogue.position())},
   story(i){moveTo(materials.nature.position(i))},
   size(){moveTo(materials.sizePosition())},
   open(keyboard){this.focusCards=keyboard;moveTo(travel)},

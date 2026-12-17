@@ -34,6 +34,7 @@ export default function Header(){
  function choose(name,event){
   if(!panel||!event.target.closest('.navPanel'))trigger.current=event.currentTarget
   setQuery('')
+  if(name==='Enquiry list'){setPanel('');window.dispatchEvent(new Event('sugat-list'));return}
   if(links[name]){
    setPanel('')
    if(links[name]==='tableware'){window.dispatchEvent(new CustomEvent('open-material',{detail:name.startsWith('Sal')?0:1}));return}

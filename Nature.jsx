@@ -27,7 +27,7 @@ export default function Nature({material,plate,label,controller}){
     </div>)}
    </div>
    <div className="natureActions" data-enter="">
-    <button onClick={()=>controller.current.open(true)}>Discover Our Products <span>→</span></button>
+    <button onClick={()=>controller.current.catalogue()}>Discover Our Products <span>→</span></button>
     <button onClick={()=>controller.current.size()}>Back to sizes</button>
    </div>
    <div className="natureFrame" aria-hidden="true">
