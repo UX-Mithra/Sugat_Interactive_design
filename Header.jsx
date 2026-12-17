@@ -34,6 +34,13 @@ export default function Header(){
  function choose(name,event){
   if(!panel||!event.target.closest('.navPanel'))trigger.current=event.currentTarget
   setQuery('')
+  if(name==='Our story'){
+   setPanel('')
+   const story=document.getElementById('our-story')
+   story.focus({preventScroll:true})
+   story.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+   return
+  }
   if(name==='Enquiry list'){setPanel('');window.dispatchEvent(new Event('sugat-list'));return}
   if(links[name]){
    setPanel('')

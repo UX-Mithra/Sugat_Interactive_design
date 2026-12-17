@@ -1,3 +1,4 @@
+import Story from './Story'
 import React,{useLayoutEffect,useRef,useState} from 'react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
@@ -121,9 +122,11 @@ export default function Buyers({inquire,orders}){
     </nav>
    </div>
   </div>
+  <Story catalogue={catalogue}>
   <div className="buyerPhotography">
    <img className="buyerPhotoMain" src="/buyers/packing.png" loading="lazy" alt="Two people packing sal leaf and bagasse tableware alongside spices and handicrafts"/>
    <img className="buyerPhotoSmall" src="/buyers/collection.png" loading="lazy" alt="Wrapped tableware, spice pouches and decorative pieces arranged beside cartons"/>
   </div>
+  </Story>
  </section>
 }
