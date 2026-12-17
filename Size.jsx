@@ -1,3 +1,4 @@
+import Nature from './Nature.jsx'
 import React,{useState,useRef} from 'react'
 import {createPortal} from 'react-dom'
 import './size.css'
@@ -52,7 +53,7 @@ export default function Size({material,controller}){
    <button className="changeMaterial" data-step="" onClick={()=>controller.current.materials(true)}>← Change material</button>
   </div>
  </section>
- <div className="measureDial" aria-hidden="true">
+ <div className="measureDial" data-ratio={size/maxDiameter} aria-hidden="true">
   <div className={'platePhoto '+plate} style={{transform:'scale('+size/maxDiameter+')'}}/>
   <svg viewBox="0 0 240 240">
    <circle r="114" cx="120" cy="120" strokeDasharray="1 3"/>
@@ -66,9 +67,7 @@ export default function Size({material,controller}){
   </svg>
   <div key={label} className="dialLabel" style={{fontSize:size===12?'11cqw':size===3.5?'9cqw':'15cqw'}}>{label}<span>Diameter</span></div>
  </div>
- <div className={'sizeTexture '+plate}>
-  <button onClick={()=>controller.current.size()}>↑ Back to sizes</button>
- </div>
+ <Nature material={material} plate={plate} label={label} controller={controller}/>
  {createPortal(<dialog className="craftDialog" ref={dialog} aria-labelledby="sizeRequest">
   <div><button className="closeDialog" aria-label="Close" onClick={()=>dialog.current.close()}>×</button>
   <small>{name}</small><h2 id="sizeRequest">Request a {kind}</h2>

@@ -40,7 +40,6 @@
 .guideDot{fill:#e9a820;transition:cy .5s ease}
 .dialLabel{text-align:center;color:#fff7de;text-shadow:0 2px 12px #000;font:normal 10cqw Georgia;animation:uncover .4s ease;overflow-wrap:anywhere;max-width:85%;z-index:1}
 .dialLabel span{display:block;text-transform:uppercase;letter-spacing:.2em;font:600 2.15cqw system-ui}
-.sizeTexture{inset:0;z-index:5;background-size:300% auto;box-shadow:inset 0 0 0 100vmax #102c1c70}
 main[data-stage=size] .float{animation:none}
 main[data-stage=size] .pause{visibility:hidden}
 @media(max-width:900px){
@@ -56,7 +55,6 @@ main[data-stage=size] .pause{visibility:hidden}
 .quantity input{width:3em}
 .sizer input{font-size:16px}
 .sizeActions{flex-wrap:wrap}
-.sizeTexture{background-size:auto 300%}
 }
 .sizeControls{min-width:0}
 .diameterRow{margin:12px 0;flex-wrap:wrap;gap:6px}
@@ -80,7 +78,5 @@ main[data-stage=size] .pause{visibility:hidden}
 .dialLabel span{letter-spacing:.16em}
 .sizer .sizeActions button:first-child{background:#e9a820}
 @media(max-width:900px){.diameterRow button{padding:0 .7em}.sizePreview strong{font-size:17px}}
-.sizeTexture button{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);padding:14px 24px;background:#142c1de6;border:1px solid #f5efdf99;color:#f5efdf;font:500 15px system-ui;white-space:nowrap}
-.sizeTexture button:hover{color:#e9a820}
 @media(max-width:430px){.sizePreview{display:grid;grid-template-columns:auto 1fr;text-align:left;column-gap:16px}.quantity{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px}.quantity label{margin:0}.sizeActions button{font-size:13px}.diameterRow button{font-size:13px;padding-inline:.57em}}
 .measureDial :is(svg,.dialLabel){opacity:var(--guides,1)}

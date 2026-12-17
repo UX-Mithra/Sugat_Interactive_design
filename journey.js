@@ -122,7 +122,7 @@ export function journey(root,controller,reduce,select,intro){
   const leaving=phase(next,0,.31)
   if(px>1&&intro.progress()<1)intro.progress(1)
   previous=px
-  changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out<.96?'travel':!crafts?'feature':next<.035?'craft':next<.93?'travel':end<.025?'materials':ware.interactive?'size':'travel')
+  changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out<.96?'travel':!crafts?'feature':next<.035?'craft':next<.93?'travel':end<.025?'materials':ware.interactive?'size':ware.storyView.ready?'nature':'travel')
   const lift=reduce?0:phase(p,.18,.43),land=phase(p,reduce?.15:.43,.87)
   const fade=phase(p,.39,.61),away=phase(p,0,.22)
   const idle=(1-phase(p,0,.19)+phase(p,.86,1))*(1-out)
@@ -191,6 +191,10 @@ export function journey(root,controller,reduce,select,intro){
    }else if(crafts&&i===0&&next>0){
     scale=ware.scale;x=ware.x;y=ware.y
     opacity=phase(next,.28,.43)*(1-ware.plateReveal)
+    const final=ware.storyView.product
+    if(final?.reveal>0){
+     x=final.x;y=final.y;scale=final.scale;opacity=1
+    }
    }else if(selected){
     x=mix(x,w*(stack?(innerHeight>480?.5:.27):.714)-(m.width/2)*m.featureScale,out)
     y=mix(y,h*(stack&&innerHeight>480?.29:.5)-m.height*m.featureScale/2,out)
@@ -204,6 +208,7 @@ export function journey(root,controller,reduce,select,intro){
     const radius=mix((.32*open+.62*phase(next,.49,.73)),ware.r,phase(end,0,.62))
     clip='circle('+radius*m.width+'px at '+mix(.489,ware.cx,phase(next,.49,.73))*100+'% '+mix(.41,ware.cy,phase(next,.49,.73))*100+'%)'
    }
+   if(i===0&&ware.storyView.product?.reveal>0)clip='inset('+((1-ware.storyView.product.reveal)*100)+'% -10% -10% -10%)'
    products[i].style.clipPath=clip
   })
  }
@@ -213,6 +218,7 @@ export function journey(root,controller,reduce,select,intro){
    onRefreshInit:measure,onRefresh:render}})
  const trigger=animation.scrollTrigger
  controller.current={
+  story(i){moveTo(materials.nature.position(i))},
   size(){moveTo(materials.sizePosition())},
   open(keyboard){this.focusCards=keyboard;moveTo(travel)},
   materials(keyboard=false){
@@ -250,6 +256,8 @@ export function journey(root,controller,reduce,select,intro){
   if(bounds.bottom>frame.bottom-12)moveTo(arrival+craftPan)
   else if(bounds.top<frame.top+8)moveTo(arrival)
  }
+ const onStoryFocus=e=>materials.nature.focus(e,moveTo)
+ materials.nature.section.addEventListener('focusin',onStoryFocus)
  const onSizeFocus=e=>materials.focusSize(e,moveTo)
  materials.sizer.addEventListener('focusin',onSizeFocus)
  const onMaterialFocus=e=>materials.ensureVisible(e,moveTo)
@@ -262,6 +270,7 @@ export function journey(root,controller,reduce,select,intro){
  render()
  return ()=>{
   alive=false
+  materials.nature.section.removeEventListener('focusin',onStoryFocus)
   materials.sizer.removeEventListener('focusin',onSizeFocus)
   materials.wrap.removeEventListener('focusin',onMaterialFocus)
   craft.removeEventListener('focusin',keepVisible)

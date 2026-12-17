@@ -66,7 +66,7 @@ function Hero(){
  intro
  .from('.leaves',{opacity:0},.3)
  .from('small',{opacity:0,y:8},.23).from('h1 span',{yPercent:110,stagger:.1},.31)
- .from('p,.action',{opacity:0,y:12,stagger:.07},.55).from('.shadow',{opacity:0},.82)
+ .from('p:not(.nature p),.action',{opacity:0,y:12,stagger:.07},.55).from('.shadow',{opacity:0},.82)
  .from('.arrival',{xPercent:i=>[ -15,0,15][i],yPercent:i=>i===1?22:5,opacity:0,stagger:.1},.81)
  .from('.values',{opacity:0,y:9},1.4)
  if(reduce)intro.progress(1)
