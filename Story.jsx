@@ -1,3 +1,4 @@
+import Finale from './Finale'
 import React,{useLayoutEffect,useRef,useState} from 'react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
@@ -56,7 +57,7 @@ function useStory(root){
  },[])
 }
 
-export default function Story({children,catalogue}){
+export default function Story({children,catalogue,order,topic}){
  const root=useRef(),dialog=useRef()
  const [expanded,setExpanded]=useState(false)
  useStory(root)
@@ -101,6 +102,7 @@ export default function Story({children,catalogue}){
    <img className="storySpice" loading="lazy" src="/collection/cinnamon.png" alt="Cinnamon sticks"/>
    <img className="storySpice" loading="lazy" src="/collection/cardamom.png" alt="Green cardamom pods"/>
   </div>
+  <Finale catalogue={catalogue} order={order} topic={topic}/>
   <dialog ref={dialog} className="storyDialog" aria-labelledby="craftTitle" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
    <div><button aria-label="Close detail" onClick={()=>dialog.current.close()}>×</button>
     <img src="/collection/elephant.png" loading="lazy" alt="Close view of the elephant and its raised floral decoration"/>

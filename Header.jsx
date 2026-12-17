@@ -34,9 +34,9 @@ export default function Header(){
  function choose(name,event){
   if(!panel||!event.target.closest('.navPanel'))trigger.current=event.currentTarget
   setQuery('')
-  if(name==='Our story'){
+  if(['Our story','Indian spices','Herbal powders'].includes(name)){
    setPanel('')
-   const story=document.getElementById('our-story')
+   const story=document.getElementById(name==='Our story'?'our-story':'spice-collection')
    story.focus({preventScroll:true})
    story.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
    return

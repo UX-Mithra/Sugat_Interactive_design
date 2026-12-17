@@ -74,11 +74,12 @@ function useBuyerMotion(root,orders){
  },[])
 }
 
-export default function Buyers({inquire,orders}){
+export default function Buyers({inquire,orders,order}){
  const root=useRef()
  const [active,setActive]=useState(0)
+ const [picked,setPicked]=useState(false)
  useBuyerMotion(root,orders)
- const ask=()=>inquire(topics[active]?.[0]||'Business inquiry')
+ const ask=()=>{setPicked(true);inquire(topics[active]?.[0]||'Business inquiry')}
  function visit(selector,focus){
   const target=document.querySelector(selector)
   target.querySelector(focus).focus({preventScroll:true})
@@ -102,7 +103,7 @@ export default function Buyers({inquire,orders}){
      {topics.map(([name,copy],i)=><div className="buyerRow" key={name} data-open={active===i}>
       <i className="buyerDivider"/>
       <div className="buyerRowInner">
-       <h3><button id={'topic'+i} aria-expanded={active===i} aria-controls={'answer'+i} onClick={()=>setActive(active===i?-1:i)}>
+       <h3><button id={'topic'+i} aria-expanded={active===i} aria-controls={'answer'+i} onClick={()=>{setPicked(true);setActive(active===i?-1:i)}}>
         <span>0{i+1}</span><strong>{name}</strong><i aria-hidden="true"/>
        </button></h3>
        <div className="buyerAnswer" id={'answer'+i} role="region" aria-labelledby={'topic'+i} inert={active!==i}>
@@ -122,7 +123,7 @@ export default function Buyers({inquire,orders}){
     </nav>
    </div>
   </div>
-  <Story catalogue={catalogue}>
+  <Story catalogue={catalogue} order={order} topic={picked?topics[active]?.[0]:''}>
   <div className="buyerPhotography">
    <img className="buyerPhotoMain" src="/buyers/packing.png" loading="lazy" alt="Two people packing sal leaf and bagasse tableware alongside spices and handicrafts"/>
    <img className="buyerPhotoSmall" src="/buyers/collection.png" loading="lazy" alt="Wrapped tableware, spice pouches and decorative pieces arranged beside cartons"/>

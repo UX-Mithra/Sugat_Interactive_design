@@ -65,6 +65,7 @@ export default function Orders({source,selection,grid}){
  const [choice,setChoice]=useState(null),[type,setType]=useState(0)
  const [requests,setRequests]=useState({})
  const [sizes,setSizes]=useState({})
+ const [plateRequest,setPlateRequest]=useState(null)
  const item=choice||find(selection)||source
  const key=item.id+'-'+type
  const amount=requests[key]??(type===0?'1':''),qty=Number(amount)||1
@@ -90,11 +91,19 @@ export default function Orders({source,selection,grid}){
    const id=document.querySelector('.journey main').dataset.material==='bagasse'?'plate':label==='3.5″'?'leaf-bowl':'leaf-plate'
    if(label)setSizes(old=>({...old,[id]:label}))
   }
+  function rememberPlate(e){
+   const label=e.target.closest('button')?.textContent
+   if(!label)return
+   const bagasse=document.querySelector('.journey main').dataset.material==='bagasse'
+   const plate=find(bagasse?'plate':label==='3.5″'?'leaf-bowl':'leaf-plate')
+   setPlateRequest({item:plate,size:label+(bagasse?' (to confirm)':''),material:bagasse?'Bagasse':'Sal Leaf',unit:'pieces',amount:'',type:'Wholesale'})
+  }
+  row.addEventListener('click',rememberPlate)
   const observer=new MutationObserver(sync)
   observer.observe(row,{subtree:true,attributes:true,attributeFilter:['aria-pressed']})
   observer.observe(document.querySelector('.journey main'),{attributes:true,attributeFilter:['data-material']})
   sync()
-  return ()=>observer.disconnect()
+  return ()=>{observer.disconnect();row.removeEventListener('click',rememberPlate)}
  },[])
  function change(value){
   if(value&&(!/^[1-9]\d*$/.test(value)||!Number.isSafeInteger(+value)))return
@@ -106,6 +115,7 @@ export default function Orders({source,selection,grid}){
   if(motion())number.current.animate([{opacity:.4,transform:'translateY('+distance+'px)'},{opacity:1,transform:'none'}],{duration:420})
  },[qty,type])
  function choose(id){
+  setConfigured(id)
   const el=root.current,shared=grid.current.querySelector('[data-lift] .catLift')
   switching.current?.forEach(a=>a.cancel())
   const layers=[el.querySelector('.orderGroup'),shared].filter(Boolean)
@@ -119,6 +129,8 @@ export default function Orders({source,selection,grid}){
  }
  const action=type===0?'Request a Sample':'Request a Quote'
  const [topic,setTopic]=useState('')
+ const [configured,setConfigured]=useState('')
+ const order={item,material,size,amount,plateRequest,selected:!!selection,unit:item.category==='Spices'?'kg':'pieces',type:types[type],configured:configured===item.id}
  useLayoutEffect(()=>{if(topic)dialog.current.showModal()},[topic])
  return <><section className="orders" id="orders" aria-labelledby="orderTitle" ref={root}>
   <div className="orderLayout">
@@ -140,7 +152,7 @@ export default function Orders({source,selection,grid}){
     </div>
     <figcaption className="orderCaption"><strong>{item.name}</strong><span ref={number}>{amount?format(qty)+' '+units+' requested':types[type]+' order'}</span>Illustration only · Not a pack size</figcaption>
    </figure>
-   <div className="orderPanel">
+   <div className="orderPanel" onChangeCapture={()=>setConfigured(item.id)} onClickCapture={e=>{if(e.target.closest(".orderQty button,.orderTabs button,.orderAction"))setConfigured(item.id)}}>
     <label className="orderPick">Product
      <span><img src={item.src} alt=""/><span>{item.name}<small>{material||item.category} {material&&'· Tableware'}</small></span><b>⌄</b></span>
      <select aria-label="Product" value={item.id} onChange={e=>choose(e.target.value)}>{categories.slice(1).map(c=><optgroup label={c} key={c}>{products.filter(p=>p.category===c).map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</optgroup>)}</select>
@@ -158,5 +170,5 @@ export default function Orders({source,selection,grid}){
   </div>
   <div className="orderGold" aria-hidden="true"/>
   <Inquiry dialog={dialog} summary={summary} type={type} topic={topic} onClose={()=>setTopic('')}/>
- </section><Buyers inquire={setTopic} orders={root}/></>
+ </section><Buyers order={order} inquire={setTopic} orders={root}/></>
 }
