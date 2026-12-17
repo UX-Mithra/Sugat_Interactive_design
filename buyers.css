@@ -1,0 +1,82 @@
+.buyers{--gold:#e9a820;--ink:#142c1d;--edge:0px;position:relative;z-index:4;color:var(--ink);background:var(--gold);scroll-margin-top:var(--bar)}
+.buyers:before{content:'';position:absolute;bottom:100%;height:calc(var(--edge) + 1px);width:100%;background:var(--gold);pointer-events:none}
+.buyerLight{position:absolute;bottom:calc(100% + var(--edge));width:100%;height:3px;background:linear-gradient(90deg,#e9a820,#fff9c6 var(--point,50%),#e9a820);box-shadow:0 0 14px 3px #ffc449b0,0 0 44px 8px #e9a82070;pointer-events:none}
+.buyerLight:after{content:'';position:absolute;left:var(--point,50%);width:12%;height:4px;translate:-50%;background:radial-gradient(#fff,transparent);box-shadow:0 0 18px #fff3b6}
+.buyerStage:after{content:'';display:block;height:18svh}
+.buyerPage{min-height:calc(100svh - var(--bar));max-width:1820px;margin:auto;position:sticky;top:var(--bar);display:grid;grid-template-columns:49% 45%;align-items:center;align-content:center;gap:clamp(48px,9svh,120px) 6%;padding:clamp(48px,8svh,115px) 6vw}
+.buyerKicker{font:650 clamp(11px,.86vw,16px)/1.5 system-ui;letter-spacing:.18em;text-transform:uppercase}
+.buyerIntro h2{font:normal min(5.12vw,93px)/1.06 Georgia,serif;letter-spacing:-.055em;margin:.32em 0 .38em}
+.buyerIntro h2 span,.buyerIntro h2 b{display:block;font-weight:400}
+.buyerIntro h2 span{overflow:hidden;padding:.1em 0;margin:-.1em 0}
+.buyerIntro h2 span+span{font-style:italic}
+.buyers p{color:var(--ink);text-wrap:pretty;line-height:1.55}
+.buyerIntro p{font-size:clamp(16px,1.25vw,22px);max-width:29em}
+.buyerActions{display:flex;gap:1.8vw;align-items:center;flex-wrap:wrap;margin-top:2.2em}
+.buyers button:focus-visible{outline:3px solid #142c1d;outline-offset:4px}
+.buyers .buyerPrimary{display:flex;align-items:center;gap:1.3em;justify-content:center;background:#142c1d;color:#f5efdf;padding:.9em 1.55em;font-weight:550;min-height:52px}
+.buyerPrimary span{font-size:1.45em;line-height:1;transition:translate .35s}
+.buyerPrimary:is(:hover,:focus-visible){background:#016b40}
+.buyerPrimary:is(:hover,:focus-visible) span{translate:5px}
+.buyers .buyerLink{border-radius:0;text-decoration:underline;text-underline-offset:.38em;font-weight:550}
+.buyerLink:hover,.buyerSteps button:hover{color:#01472c}
+.buyerDivider{display:block;height:1px;background:#142c1d66;transform-origin:left;transition:background .4s}
+.buyerRow:is(:hover,[data-open=true]) .buyerDivider{background:#142c1d}
+.buyerRow h3{margin:0;font:inherit}
+.buyerRow h3 button{width:100%;display:grid;grid-template-columns:11% 1fr 24px;text-align:left;align-items:center;padding:clamp(17px,2.5svh,34px) 0;border-radius:0}
+.buyerRow h3 button:hover{background:linear-gradient(90deg,transparent,#fff6ca24,transparent)}
+.buyerRow h3 span{font:500 .9em system-ui;font-variant-numeric:tabular-nums;color:#344428}
+.buyerRow[data-open=true] h3 span{font-weight:800;color:#0e2116}
+.buyerRow strong{font:500 clamp(17px,1.48vw,28px)/1.25 system-ui;letter-spacing:-.025em;transition:translate .4s}
+.buyerRow button:is(:hover,:focus-visible) strong{translate:6px}
+.buyerRow button i{width:20px;height:20px;position:relative;transition:rotate .4s}
+.buyerRow button i:before,.buyerRow button i:after{content:'';position:absolute;top:48%;width:100%;height:1.6px;background:currentColor;transition:rotate .45s}
+.buyerRow button i:after{rotate:90deg}
+.buyerRow button[aria-expanded=true] i:after{rotate:0deg}
+.buyerRow button[aria-expanded=false]:hover i{rotate:90deg}
+.buyerAnswer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .48s cubic-bezier(.3,.7,.2,1);padding:0 6% 0 11%}
+.buyerAnswer>div{overflow:hidden;min-height:0}
+.buyerAnswer p{padding:0 0 1.55em;transform:translateY(12px);opacity:0;transition:transform .45s,opacity .34s}
+.buyerAnswer .buyerLink{margin:-1em 0 1em}
+.buyerRow[data-open=true] .buyerAnswer{grid-template-rows:1fr}
+.buyerRow[data-open=true] p{transform:none;opacity:1}
+.buyerSteps{grid-column:1/-1;display:flex;position:relative;justify-content:space-between;align-items:start;padding-top:10px}
+.buyerSteps button{font-size:.87em;letter-spacing:.05em;font-weight:600;border-radius:0}
+.buyerRail{position:absolute;top:-5px;width:100%;height:10px;overflow:visible;border-bottom:0;background:linear-gradient(#142c1d50,#142c1d50) center/100% 1px no-repeat}
+.buyerRail path{stroke:var(--ink);stroke-width:1.5}
+.buyerPoint{position:absolute;left:100%;top:0;width:9px;height:9px;border:2px solid #142c1d;border-radius:50%;background:#ffe9ac;translate:-50% -50%;box-shadow:0 0 9px #fff0a7}
+.buyerSweep{pointer-events:none;position:absolute;bottom:100%;height:2px;width:100%;opacity:0;background:linear-gradient(90deg,transparent,#ffc35166 15%,#fff9cb var(--point,50%),#ffc35166 85%,transparent);filter:drop-shadow(0 0 7px #ffad16)}
+.buyerSweep:after{content:'';position:absolute;left:var(--point,50%);translate:-50% -50%;width:10%;height:12px;background:radial-gradient(ellipse,#fff,#ffda7080 27%,transparent 70%)}
+.buyers .buyerAnswer button:focus-visible{outline-offset:-2px}
+.buyerSteps button:is(:focus-visible,:hover){text-decoration:underline;text-underline-offset:.35em}
+.buyerPhotography{--green:1;position:relative;display:grid;align-items:center;justify-items:end;padding:5svh 7vw 10svh;background:linear-gradient(var(--gold),#1c3d27 78%);isolation:isolate}
+.buyerPhotography:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--gold);opacity:calc(1 - var(--green))}
+.buyerPhotography img{border:1px solid #f6c25c;object-fit:cover}
+.buyerPhotoMain{width:min(73vw,1360px);aspect-ratio:16/9}
+.buyerPhotoSmall{position:absolute;width:min(30vw,550px);left:6%;bottom:7%;box-shadow:0 12px 35px #10231855}
+@media(max-width:1100px){
+ .buyerPage{grid-template-columns:47% 48%;column-gap:5%;padding-inline:5vw}
+ .buyerActions{gap:12px}
+ .buyerRow strong{font-size:16px}
+}
+@media(max-width:900px),(max-height:720px){
+ .buyerStage:after{display:none}
+ .buyerPage{position:relative;top:auto}
+}
+@media(max-width:760px){
+ .buyerPage{display:flex;flex-direction:column;align-items:stretch;gap:40px;padding:60px 5vw 32px}
+ .buyerIntro h2{font-size:10.5vw;margin:.42em 0 .55em}
+ .buyerActions{margin-top:24px;gap:12px 16px;font-size:13px}
+ .buyers .buyerPrimary{gap:.65em;padding:.85em 1.1em}
+ .buyerRow h3 button{padding:20px 0}
+ .buyerSteps button{font-size:12px;letter-spacing:0;max-width:29%}
+ .buyerSteps button:first-of-type{text-align:left}
+ .buyerSteps button:last-of-type{text-align:right}
+ .buyerPhotoMain{width:90vw}
+ .buyerPhotoSmall{width:42vw}
+ .buyerPhotography{padding:0 5vw 14vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .buyers *,.buyers *:after{transition:none!important}
+ .buyerStage:after,.buyerLight{display:none}
+ .buyerPage{position:relative;top:auto}
+}

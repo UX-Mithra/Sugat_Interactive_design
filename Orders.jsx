@@ -1,3 +1,4 @@
+import Buyers from './Buyers'
 import React,{useState,useRef,useEffect,useLayoutEffect} from 'react'
 import {createPortal} from 'react-dom'
 import {categories,products} from './products'
@@ -28,24 +29,25 @@ function arrangement(item,type,qty){
  })
 }
 
-function Inquiry({dialog,summary,type}){
+function Inquiry({dialog,summary,type,topic,onClose}){
  const [draft,setDraft]=useState(''),[copied,setCopied]=useState(false)
  const area=useRef()
  function prepare(e){
   e.preventDefault()
   const data=new FormData(e.currentTarget)
-  setDraft(['Hello Sugat Traders,','',type===0?'I would like to request a sample.':'Please provide a quote for this order.',summary,'',data.get('requirements'),'',
+  setDraft(['Hello Sugat Traders,','',topic?'I would like to discuss '+topic+'.':type===0?'I would like to request a sample.':'Please provide a quote for this order.',topic?data.get('configuration'):summary,'',data.get('requirements'),'',
    data.get('name'),data.get('company'),data.get('country'),data.get('email')].join('\n'))
   setCopied(false)
   requestAnimationFrame(()=>area.current?.focus())
  }
- return createPortal(<dialog className="orderDialog" ref={dialog} aria-labelledby="requestTitle" onClose={()=>{setDraft('');setCopied(false)}} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+ return createPortal(<dialog className="orderDialog" ref={dialog} aria-labelledby="requestTitle" onClose={()=>{setDraft('');setCopied(false);onClose()}} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
   <div><button className="orderClose" aria-label="Close inquiry" onClick={()=>dialog.current.close()}>×</button>
    <div className="craftKicker">Inquiry prototype</div>
-   <h2 id="requestTitle">{type===0?'Request a Sample':'Request a Quote'}</h2>
-   <p>{summary}</p>
+   <h2 id="requestTitle">{topic|| (type===0?'Request a Sample':'Request a Quote')}</h2>
+   {!topic&&<p>{summary}</p>}
    <p>Prepare a draft to copy or save. This form does not send your inquiry.</p>
    <form onSubmit={prepare} hidden={!!draft}>
+    {topic&&<label>Product and order details<textarea name="configuration" rows="3" defaultValue={summary}/></label>}
     {['Full name','Company name','Business email','Country'].map((label,i)=><label key={label}>{label}
      <input name={['name','company','email','country'][i]} autoComplete={['name','organization','email','country-name'][i]} type={i===2?'email':'text'} pattern={i===2?undefined:'.*\\S.*'} required/></label>)}
     <label>Additional requirements (optional)<textarea name="requirements" rows="3"/></label>
@@ -116,7 +118,9 @@ export default function Orders({source,selection,grid}){
   requestAnimationFrame(swap)
  }
  const action=type===0?'Request a Sample':'Request a Quote'
- return <section className="orders" id="orders" aria-labelledby="orderTitle" ref={root}>
+ const [topic,setTopic]=useState('')
+ useLayoutEffect(()=>{if(topic)dialog.current.showModal()},[topic])
+ return <><section className="orders" id="orders" aria-labelledby="orderTitle" ref={root}>
   <div className="orderLayout">
    <div className="orderIntro">
     <div className="craftKicker">Built for your business</div>
@@ -153,6 +157,6 @@ export default function Orders({source,selection,grid}){
    </div>
   </div>
   <div className="orderGold" aria-hidden="true"/>
-  <Inquiry dialog={dialog} summary={summary} type={type}/>
- </section>
+  <Inquiry dialog={dialog} summary={summary} type={type} topic={topic} onClose={()=>setTopic('')}/>
+ </section><Buyers inquire={setTopic} orders={root}/></>
 }
