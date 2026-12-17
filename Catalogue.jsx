@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import {Flip} from 'gsap/Flip'
 import {categories,products} from './products'
 import './catalogue.css'
+import Orders from './Orders'
 import {useCatalogueExit} from './useCatalogueExit'
 gsap.registerPlugin(Flip)
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -148,6 +149,7 @@ export default function Catalogue({controller}){
    </div>
    <div className="catEnd"><button onClick={()=>controller.current.catalogue()}>↑ Back to collections</button><button onClick={e=>open(null,e.currentTarget)}>Review inquiry ({saved.length}) →</button></div>
   </div>
+  <Orders source={featured} selection={lastProduct} grid={grid}/>
   {createPortal(<dialog className="catDialog" ref={dialog} aria-labelledby="catTitle" onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===dialog.current)close()}}>
    <div className="catSheet">
     <button className="catClose" aria-label="Close details" onClick={close}>×</button>
