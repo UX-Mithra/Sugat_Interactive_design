@@ -62,13 +62,18 @@ export function useFinaleMotion(root){
     const a=clamp((scrollY+innerHeight-start)/h)
     const b=clamp((scrollY+innerHeight-finish)/h)
     const first=reduce?Number(a>.5):phase(a,0,mobile?.63:.84)
-    const next=reduce?Number(b>.5):phase(b,mobile?.51:.02,mobile?.72:.86)
+    const next=reduce?Number(b>.5):phase(b,mobile?.24:.02,mobile?.69:.86)
     intro.progress(mobile?clamp(a*1.22):a)
-    close.progress(mobile?clamp(b*1.02):b)
+    close.progress(mobile?clamp(b*1.16):b)
     const landing=blend(base,dest,first)
     const center={x:innerWidth*.5,y:scrollY+bar+h*.49,w:Math.min(innerWidth*.38,h*.73)}
     const fly=mobile||reduce?blend(landing,last,next):blend(blend(landing,center,phase(b,.03,.38)),last,phase(b,.48,.85))
-    if(mobile&&!reduce&&b>0){fly.y=mix(landing.y,last.y,phase(b,.45,.7));fly.w=mix(landing.w,last.w,phase(b,.44,.6))}
+    if(mobile&&!reduce&&b>0){
+     // On stacked layouts the tray has already scrolled past the header.
+     // Bring it back through the centre as the last spice row clears.
+     const mid={...center,w:Math.min(innerWidth*.73,h*.51)}
+     Object.assign(fly,blend(blend(landing,mid,phase(b,.07,.45)),last,phase(b,.45,.74)))
+    }
     if(!reduce)fly.w*=1+.32*Math.sin(first*Math.PI)
     if(a>0)move(tray,base,fly)
     else{tray.style.removeProperty('translate');tray.style.removeProperty('scale')}
@@ -79,7 +84,7 @@ export function useFinaleMotion(root){
      const src=sources[i],slot=slots[i],ratio=img.naturalWidth/img.naturalHeight||1.5
      const fit={...slot,w:Math.min(slot.w,slot.h*ratio)}
      const outward=reduce?first:phase(a,i<2?0:.21+i*.019,.83+i*.018)
-     const gather=reduce?next:phase(b,.01,.37)
+     const gather=reduce?next:phase(b,mobile?.09:.01,mobile?.45:.37)
      const begin=i<2?src:{...landing,w:fit.w*.38}
      const placed=blend(begin,fit,outward)
      const target=blend(placed,{x:fly.x+(i%3-1)*fly.w*.18,y:fly.y+fly.w*.06,w:fit.w*.5},gather)
@@ -89,13 +94,13 @@ export function useFinaleMotion(root){
      img.style.opacity=(i<2?1:phase(outward,0,.42))*(1-phase(gather,.58,1))
     })
     for(const i of [0,2]){
-     const side=sides[i],enter=reduce?next:phase(b,mobile?.54:.19,mobile?.72:.53)
+     const side=sides[i],enter=reduce?next:phase(b,mobile?.44:.19,mobile?.72:.53)
      const reunite={x:center.x+(i-1)*Math.min(innerWidth*.305,h*.55),y:center.y,w:Math.min(innerWidth*.29,h*.48)}
      const point=mobile||reduce?{...side,x:side.x+(i-1)*(1-enter)*side.w}:blend(reunite,side,phase(b,.48,.85))
      if(!mobile&&!reduce)point.x+=(i-1)*(1-enter)*innerWidth*.4
      move(pieces[i],side,point);pieces[i].style.opacity=enter
     }
-    node.style.setProperty('--leave',1-(mobile?phase(b,.48,.61):phase(b,.04,.36)))
+    node.style.setProperty('--leave',1-(mobile?phase(b,.11,.32):phase(b,.04,.36)))
    }
    const trigger=ScrollTrigger.create({trigger:node,start:'top bottom',end:'bottom top',onRefresh:measure,onUpdate:draw})
    const observer=new ResizeObserver(()=>{trigger.refresh();measure()})

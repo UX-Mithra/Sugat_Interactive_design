@@ -55,13 +55,6 @@ export default function Catalogue({controller}){
   const observer=new ResizeObserver(place);observer.observe(el)
   return ()=>observer.disconnect()
  },[filter])
- useEffect(()=>{
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target)}
-  }),{rootMargin:'100px'})
-  for(const card of grid.current.children)observer.observe(card)
-  return ()=>observer.disconnect()
- },[])
  function open(item,button){
   origin.current=button
   const image=item?grid.current.querySelector('[data-id="'+item.id+'"] img'):null

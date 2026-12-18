@@ -19,7 +19,7 @@ export function useCatalogueExit(grid,featured,filter,full,bagasse){
    frame=0
    const rect=footer.getBoundingClientRect()
    const t=Math.max(0,Math.min(1,(innerHeight-rect.top)/(rect.height*.94)))
-   if(!t&&last===0)return
+   if(t===last&&(t===0||t===1))return
    last=t
    if(!t){reset();return}
    const a=t*t*(3-2*t)
@@ -36,16 +36,17 @@ export function useCatalogueExit(grid,featured,filter,full,bagasse){
     'translate('+x*a+'px,'+(shift+(y-shift)*a-35*Math.sin(Math.PI*a))+'px) scale('+(1+(scale-1)*a)+')'
   }
   function queue(){if(!frame)frame=requestAnimationFrame(render)}
-  const observer=new ResizeObserver(queue)
-  observer.observe(list)
+  function invalidate(){last=-1;queue()}
+  const observer=new ResizeObserver(invalidate)
+  observer.observe(list);observer.observe(slot);observer.observe(card)
   window.addEventListener('scroll',queue,{passive:true})
-  window.addEventListener('resize',queue)
-  reduced.addEventListener('change',queue)
+  window.addEventListener('resize',invalidate)
+  reduced.addEventListener('change',invalidate)
   queue()
   return ()=>{
    cancelAnimationFrame(frame);observer.disconnect();reset()
-   window.removeEventListener('scroll',queue);window.removeEventListener('resize',queue)
-   reduced.removeEventListener('change',queue)
+   window.removeEventListener('scroll',queue);window.removeEventListener('resize',invalidate)
+   reduced.removeEventListener('change',invalidate)
   }
  },[featured,filter,full,bagasse])
 }

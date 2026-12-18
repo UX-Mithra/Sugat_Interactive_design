@@ -40,7 +40,7 @@ function useBuyerMotion(root,orders){
     const h=innerHeight-document.querySelector('.siteHeader').offsetHeight
     const p=clamp((innerHeight-top)/h)
     const compact=innerWidth<=900
-    reveal.progress(compact?clamp(p*1.42):p)
+    reveal.progress(compact?clamp(p*1.42):clamp(p*1.15))
     const focus=ease(clamp(p/.35))
     controls.forEach(el=>el.style.filter=p&&!compact?'opacity('+(1-focus*.72)+')':'')
     const sweepTime=clamp(p/.39)

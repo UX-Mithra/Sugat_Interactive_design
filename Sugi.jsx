@@ -47,20 +47,24 @@ function SugiLauncher({open,launcher}){
   if(!ready)return
   const el=launcher.current
   if(!reduced())gsap.from(el,{autoAlpha:0,y:22,duration:.55,ease:'back.out(1.4)'})
-  let frame
-  function adjust(){
-   cancelAnimationFrame(frame)
-   frame=requestAnimationFrame(()=>{
-    const hits=[...document.elementsFromPoint(innerWidth-62,innerHeight-85),...document.elementsFromPoint(innerWidth-90,innerHeight-45)]
-    const overlap=hits.some(node=>{
-     return node?.closest('button,input,textarea,select,a')&&!node.closest('.sugi')
-    })
-    el.parentElement.classList.toggle('sugiCompact',overlap)
-   })
+  // Observe the launcher's footprint without forcing hit tests on every frame.
+  let observer
+  function observeControls(){
+   observer?.disconnect()
+   const nearby=new Set()
+   const margin=(size,keep)=>-Math.max(0,size-keep)+'px'
+   observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+     if(entry.isIntersecting)nearby.add(entry.target)
+     else nearby.delete(entry.target)
+    }
+    el.parentElement.classList.toggle('sugiCompact',nearby.size>0)
+   },{rootMargin:margin(innerHeight,125)+' 0px 0px '+margin(innerWidth,105)})
+   for(const control of document.querySelectorAll('#root :is(button:not(.pause),input,textarea,select,a)'))observer.observe(control)
   }
-  adjust()
-  window.addEventListener('scroll',adjust,{passive:true})
-  return ()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',adjust)}
+  observeControls()
+  window.addEventListener('resize',observeControls)
+  return ()=>{observer.disconnect();window.removeEventListener('resize',observeControls)}
  },[ready])
  return <div className="sugiDock" hidden={!ready}>
   <button className="sugiLaunch" aria-label="Chat with Sugi" aria-haspopup="dialog" ref={launcher} onClick={()=>{setGreet(false);open()}}>

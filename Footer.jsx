@@ -37,19 +37,17 @@ export default function Footer(){
   const el=ref.current,mm=gsap.matchMedia()
   mm.add('(prefers-reduced-motion: no-preference)',()=>{
    const timeline=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{
-    trigger:el,start:'top bottom',end:()=>'+='+Math.min(innerHeight*.91,el.offsetHeight*.98),scrub:true
+    trigger:el,start:'top bottom',end:()=>'+='+Math.min(innerHeight*.91,el.offsetHeight*.74),scrub:true
    }})
    timeline.from('.footBeam',{scaleX:0,duration:.48},0)
     .fromTo('.footBeam i',{opacity:1},{opacity:0,duration:.12},.37)
     .from(el,{'--shade':'#142c1d',duration:.46},0)
     .from('.footCols > *',{y:15,opacity:0,stagger:.045,duration:.19},.19)
-    .from('.footBrand strong',{clipPath:'inset(0 0 100% 0)',duration:.23},.22)
+
    const closing=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{
     trigger:el,start:()=> 'bottom bottom+='+Math.min(innerHeight*.42,el.offsetHeight*.5),end:'bottom bottom',scrub:true
    }})
-    .from('.footName',{clipPath:'inset(0 0 100% 0)',duration:.23},.50)
-    .fromTo('.footName',{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0',duration:.35},.48)
-    .from('.footTag,.footBase',{opacity:0,y:7,duration:.14,stagger:.09},.76)
+    .from('.footBase',{opacity:0,y:7,duration:.24},.56)
    const ro=new ResizeObserver(()=>{timeline.scrollTrigger.refresh();closing.scrollTrigger.refresh()})
    ro.observe(document.body)
    return ()=>ro.disconnect()
@@ -59,7 +57,7 @@ export default function Footer(){
  return <footer ref={ref} role="contentinfo" className="siteFoot">
   <div className="footBeam" aria-hidden="true"><svg width="100%" height="2"><path stroke="#e9a820" d="M0 1 H10000"/></svg><i/></div>
   <div className="footCols">
-   <div className="footBrand"><span className="seal"><img src="/sugat.png" alt="Sugat Traders"/></span><strong>India to the world</strong>
+   <div className="footBrand"><span className="seal"><img src="/sugat.png" alt="Sugat Traders"/></span>
     <div>Connecting international businesses with thoughtfully sourced Indian tableware, authentic spices and traditional handicrafts.</div>
    </div>
    <Links title="Explore products" items={['Tableware','Spices','Handicrafts','Product Catalogue']}/>
@@ -68,8 +66,6 @@ export default function Footer(){
     <button className="footAct" onClick={()=>visit('Business Inquiry')}>Let’s Do Business <span>→</span></button>
    </div>
   </div>
-  <div className="footName">SUGAT TRADERS</div>
-  <div className="footTag">India to the world</div>
   <div className="footBase">© {new Date().getFullYear()} Sugat Traders. All rights reserved.
    <button aria-label="Back to Top" onClick={()=>visit('Back to Top')}><span>Back to Top</span><b>↑</b></button>
   </div>

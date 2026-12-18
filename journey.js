@@ -218,7 +218,7 @@ export function journey(root,controller,reduce,select,intro){
  }
  measure()
  const animation=gsap.to(progress,{px:()=>total,ease:'none',onUpdate:render,
-  scrollTrigger:{trigger:track,start:0,end:()=>total,scrub:reduce?true:.22,invalidateOnRefresh:true,
+  scrollTrigger:{trigger:track,start:0,end:()=>total,scrub:true,invalidateOnRefresh:true,
    onRefreshInit:measure,onRefresh:render}})
  const trigger=animation.scrollTrigger
  controller.current={
@@ -234,6 +234,17 @@ export function journey(root,controller,reduce,select,intro){
   },
   visit(i,keyboard){
    if(i===0){this.materials(keyboard);return}
+   // The spice showcase now has a permanent destination further down the page.
+   if(i===1){
+    const spice=document.getElementById('spice-collection')
+    spice.scrollIntoView({behavior:reduce?'instant':'smooth'})
+    if(keyboard){
+     const focus=()=>spice.focus({preventScroll:true})
+     if(reduce)requestAnimationFrame(focus)
+     else window.addEventListener('scrollend',focus,{once:true})
+    }
+    return
+   }
    this.focusFeature=keyboard&&i!==2
    focusCraft=keyboard&&i===2
    choose(i)

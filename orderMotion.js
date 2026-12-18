@@ -21,7 +21,8 @@ export function useOrderMotion(root,grid,source,product){
    const timeline=gsap.timeline({paused:true,defaults:{ease:'power2.out'}})
    if(!reduce){
     timeline.from('.orderIntro h2 i',{yPercent:110,stagger:.07,duration:.31},.31)
-     .from('.orderIntro .craftKicker,.orderIntro p,.orderNote',{opacity:0,y:14,stagger:.05,duration:.27},.31)
+     .from('.orderIntro .craftKicker',{opacity:0,y:14,duration:.27},.29)
+     .from('.orderIntro p,.orderNote',{opacity:0,y:14,stagger:.05,duration:.24},.45)
      .from('.orderPanel',{opacity:0,y:35,duration:.32},.46)
      .from('.orderPanel > *',{opacity:0,y:12,stagger:.035,duration:.21},.51)
      .from('.orderRule',{scaleX:0,duration:.4},.48)
@@ -33,17 +34,18 @@ export function useOrderMotion(root,grid,source,product){
     const r=section.getBoundingClientRect(),bar=document.querySelector('.siteHeader').offsetHeight
     const t=clamp((innerHeight-r.top)/(innerHeight-bar))
     const compact=innerWidth<=1120
-    timeline.progress(compact?clamp((t-.55)/.45):t)
+    // Leave room for the travelling product before the stacked heading appears.
+    timeline.progress(compact?clamp((t-.29)/.71):t)
     const exit=clamp((innerHeight-r.bottom+section.offsetHeight-panel.offsetHeight)/Math.max(1,section.offsetHeight-panel.offsetHeight))
     section.style.setProperty('--line',reduce?1:smooth(exit))
     links.style.opacity=compact&&t?1-smooth(t/.27):''
     links.inert=compact&&t>.26
-    preview.lastElementChild.inert=t>.5
-    const move=reduce?Number(t>.7):compact?smooth((t-.07)/.62):smooth((t-.06)/.79)
+    preview.lastElementChild.inert=t>(compact?.28:.5)
+    const move=reduce?Number(t>.7):compact?smooth((t-.15)/.53):smooth((t-.06)/.79)
     const grouped=reduce?Number(t>.7):smooth((t-.72)/.26)
     section.style.setProperty('--group',grouped)
     section.style.setProperty('--surface',reduce?1:smooth((t-.18)/.6))
-    preview.lastElementChild.style.opacity=t?1-smooth(t/.52):''
+    preview.lastElementChild.style.opacity=t?1-smooth(t/(compact?.28:.52)):''
     if(!move){
      lift.style.translate=lift.style.scale=image.style.clipPath=''
      return
