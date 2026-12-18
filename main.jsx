@@ -1,3 +1,4 @@
+import HeroFilm,{shouldPlay} from './HeroFilm'
 import Catalogue from './Catalogue.jsx'
 import Materials from './Materials.jsx'
 import Header from "./Header"
@@ -56,6 +57,7 @@ function Values(){
 }
 function Hero(){
  const craft=useCraft()
+ const [film,setFilm]=useState(shouldPlay)
  const [active,select]=useState(null)
  const scene=useRef(),scroll=useRef(),[paused,pause]=useState(false)
  useLayoutEffect(()=>{
@@ -74,7 +76,7 @@ function Hero(){
  const cleanup=journey(scene.current,scroll,reduce,select,intro)
  const moves=q('.parallax').map(el=>({x:gsap.quickTo(el,'x',{duration:.7}),y:gsap.quickTo(el,'y',{duration:.7}),d:3}))
  function move(e){
- if(root.dataset.stage!=='hero'||reduce||e.pointerType==='touch'||scene.current.classList.contains('paused'))return
+ if(root.dataset.film==='true'||root.dataset.stage!=='hero'||reduce||e.pointerType==='touch'||scene.current.classList.contains('paused'))return
  const reset=e.type==='pointerleave'
  moves.forEach(({x,y,d},i)=>{
  if(!reset && root.dataset.active && root.dataset.active!==names[i])return
@@ -87,7 +89,7 @@ function Hero(){
  return ()=>mm.revert()
  },[])
  function inspect(e){
-  if(scene.current.dataset.stage!=='hero')return
+  if(film||scene.current.dataset.stage!=='hero')return
   if(e.target.closest('button'))return select(null)
   if(active && e.pointerType!=='touch'){
    const badge=scene.current.querySelector('#'+active+' .caption').getBoundingClientRect()
@@ -96,7 +98,7 @@ function Hero(){
   const name=productAt(scene.current,e.clientX,e.clientY)
   select(e.pointerType==='touch' && name===active?null:name)
  }
- return <><div className="journey"><main ref={scene} data-active={active||undefined}
+ return <><div className="journey"><main ref={scene} data-film={film} data-active={active||undefined}
  onPointerMove={e=>{if(e.pointerType!=='touch')inspect(e)}}
  onPointerDown={e=>{if(e.pointerType==='touch')inspect(e)}}
  onPointerLeave={e=>{if(e.pointerType!=='touch')select(null)}}
@@ -110,7 +112,7 @@ function Hero(){
  <div className="base">{names.map(n=><div key={n} data-active={active===n} className={'shadow '+n}/>)}<Values/></div>
  {names.map(n=><Product craft={craft} active={active} select={select} name={n} key={n}/>)}
 
- <button className="pause" aria-label={paused?'Resume motion':'Pause motion'} onClick={()=>{pause(!paused)}}>{paused?'▶':'Ⅱ'}</button>
+ <HeroFilm scene={scene} active={film} setActive={setFilm} paused={paused} pause={pause}/>
  <Discovery controller={scroll}/>
  <Showcase craft={craft} controller={scroll}/>
  <Materials controller={scroll} scene={scene}/>

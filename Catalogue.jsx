@@ -5,7 +5,6 @@ import {Flip} from 'gsap/Flip'
 import {categories,products} from './products'
 import './catalogue.css'
 import Orders from './Orders'
-import {useCatalogueExit} from './useCatalogueExit'
 gsap.registerPlugin(Flip)
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const storageKey='sugat-inquiry'
@@ -19,11 +18,10 @@ export default function Catalogue({controller}){
  const [saved,setSaved]=useState(readList),[copied,setCopied]=useState(false)
  const grid=useRef(),dialog=useRef(),origin=useRef(),tabs=useRef(),draft=useRef(),animation=useRef()
  const listed=products.filter(p=>saved.includes(p.id))
- const ordered=bagasse?[...products.slice(4,8),...products.slice(0,4),...products.slice(8)]:products
+ const ordered=[...(bagasse?[7,4,6,5,3,0,2,1]:[3,0,2,1,7,4,6,5]).map(i=>products[i]),...products.slice(8)]
  const visible=filter?ordered.filter(p=>p.category===categories[filter]):full?ordered:ordered.filter((_,i)=>i<4||i>=8&&i<12||i>=17&&i<21)
  const included=product&&saved.includes(product.id)
  const featured=visible.find(p=>p.id===lastProduct)||visible[visible.length-1]
- useCatalogueExit(grid,featured,filter,full,bagasse)
  useEffect(()=>{
   const main=document.querySelector('.journey main')
   const observer=new MutationObserver(()=>setBagasse(main.dataset.material==='bagasse'))
@@ -58,7 +56,7 @@ export default function Catalogue({controller}){
  function open(item,button){
   origin.current=button
   const image=item?grid.current.querySelector('[data-id="'+item.id+'"] img'):null
-  const from=image?.getBoundingClientRect()
+  const from=button?.matches('.catCard')?image?.getBoundingClientRect():null
   flushSync(()=>{setProduct(item);setMode(item?'details':'list');setAlt(false);setCopied(false)})
   dialog.current.showModal()
   if(item){
@@ -88,7 +86,7 @@ export default function Catalogue({controller}){
  }
  async function close(){
   const el=origin.current,img=product?grid.current.querySelector('[data-id="'+product.id+'"] img'):null,target=dialog.current.querySelector('.detailPhoto')
-  if(img&&target){
+  if(img&&target&&el?.matches('.catCard')){
    target.getAnimations().forEach(a=>{a.oncancel=null;a.cancel()})
    target.removeAttribute('style')
    target.parentElement.style.height=''
@@ -105,8 +103,10 @@ export default function Catalogue({controller}){
  }
  useEffect(()=>{
   const show=()=>open(null,document.querySelector('.tools [aria-label="Enquiry list"]')||document.activeElement)
+  const search=e=>open(e.detail,document.querySelector('.tools [aria-label="Search"]'))
+  window.addEventListener('sugat-product',search)
   window.addEventListener('sugat-list',show)
-  return ()=>window.removeEventListener('sugat-list',show)
+  return ()=>{window.removeEventListener('sugat-list',show);window.removeEventListener('sugat-product',search)}
  },[])
  const items=product?[product]:listed
  const message='Hello Sugat Traders,\n\nI would like to request a '+mode+' for the following products.\n\n'+items.map(p=>'• '+p.name+' ('+p.category+')').join('\n')+'\n\nPlease confirm specifications, availability, packaging, minimum order quantities and export pricing.\n\nThank you.'
@@ -135,11 +135,6 @@ export default function Catalogue({controller}){
     </button>)}
    </div>
    {!visible.length&&<p>No products match this category.</p>}
-   <div className="catFocus" data-product={featured.id}>
-    <div className="catLanding" aria-hidden="true"/>
-    <div><div className="craftKicker">{featured.category}</div><h3>{featured.name}</h3>
-     <button onClick={e=>open(featured,e.currentTarget)}>View details <span>↗</span></button></div>
-   </div>
    <div className="catEnd"><button onClick={()=>controller.current.catalogue()}>↑ Back to collections</button><button onClick={e=>open(null,e.currentTarget)}>Review inquiry ({saved.length}) →</button></div>
   </div>
   <Orders source={featured} selection={lastProduct} grid={grid}/>

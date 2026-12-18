@@ -51,7 +51,7 @@
 .orderAction span{transition:translate .35s;font-size:1.3em}
 .orderAction:hover span{translate:5px}
 .orders .orderAction:hover,.orderDialog .orderAction:hover{background:#016b40}
-.orderGold{position:absolute;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,transparent,#e9a820,#ffeb9f,#e9a820,transparent);transform:scaleX(var(--line,0));box-shadow:0 0 20px #e9a82080}
+.orderGold{pointer-events:none;position:absolute;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,transparent,#e9a820,#ffeb9f,#e9a820,transparent);transform:scaleX(var(--line,0));box-shadow:0 0 20px #e9a82080}
 body:has(.orderDialog[open]){overflow:hidden}
 .orderDialog{border:0;border-radius:22px;width:min(510px,94vw);max-height:92dvh;padding:0;overscroll-behavior:contain}
 .orderDialog::backdrop{background:#06180fc9;backdrop-filter:blur(6px)}
@@ -65,7 +65,7 @@ body:has(.orderDialog[open]){overflow:hidden}
 .draftLinks{margin-top:12px}
 .draftLinks a{align-content:center}
 @media(max-width:1120px){
- .orderLayout{grid-template-columns:47% 50%;gap:2vw 3%;position:relative}
+ .orderLayout{grid-template-columns:47% 50%;gap:2vw 3%;position:relative;top:auto}
  .orderIntro h2{font-size:6vw}
  .orderPanel{grid-column:2;grid-row:1/3}
  .orderIntro{align-self:end}
@@ -96,7 +96,7 @@ body:has(.orderDialog[open]){overflow:hidden}
  .orders{padding-bottom:0}
  .orders:after{content:'';display:block;height:15svh}
 }
-@media(max-height:729px){.orders{padding-bottom:0}.orderLayout{position:relative}}
+@media(max-height:729px){.orders{padding-bottom:0}.orderLayout{position:relative;top:auto}}
 .orderGold{height:calc(2px + var(--line,0)*7px);background:linear-gradient(90deg,#e9a820,#ffdc85,#e9a820)}
 @media(max-width:1120px){.orderIntro{min-height:0}.orderNote{min-height:3.2em}}
 @media(max-width:760px){

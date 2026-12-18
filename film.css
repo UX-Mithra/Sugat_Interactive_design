@@ -1,0 +1,34 @@
+.filmLayer,.filmLayer video,.filmLayer:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.filmLayer{z-index:5;opacity:0;transition:opacity 1s ease;visibility:hidden;transition-property:opacity,visibility}
+.filmLayer[data-short=true]{transition-duration:.28s}
+.filmLayer video{object-fit:cover}
+.filmLayer:after{content:'';background:linear-gradient(#09160ed9,#0c170e93 29%,transparent 70%);transition:opacity .65s}
+.filmLayer[data-closing=true]:after{opacity:.2}
+main[data-film=true] .filmLayer{opacity:1;visibility:visible;transition-duration:.5s}
+main[data-film=true] :is(.leaf,.shadow,.float){animation-play-state:paused}
+main .copy{z-index:6}
+.copy :is(small,h1,h1 div+div,p){transition:color .6s,text-shadow .6s}
+main[data-film=true] .copy :is(small,h1,h1 div+div,p){color:#fff7e4;text-shadow:0 2px 12px #0009}
+main[data-film=true]:has(.filmLayer[data-closing=true]) .copy :is(small,h1,p){color:#352411;text-shadow:0 1px 6px #fff8}
+main[data-film=true]:has(.filmLayer[data-closing=true]) .copy h1 div+div{color:#015c37;text-shadow:0 1px 6px #fff8}
+.filmControls{position:absolute;bottom:2%;right:1.5%;display:flex;gap:8px;z-index:7}
+.filmControls button{display:grid;place-items:center;border:1px solid #fff9;background:#12251c99;width:40px;height:40px;color:white;position:static}
+.filmControls button:hover{background:#142c1d;border-color:#ffd77a}
+main:not([data-stage=hero]) .filmControls{display:none}
+.filmOrbit{position:absolute;width:99%;left:.5%;height:39%;top:44%;pointer-events:none;filter:drop-shadow(0 0 3px #fff4cb) drop-shadow(0 0 6px #e9a820);opacity:var(--orbit,1);transform:scale(var(--expand,1))}
+.orbit0{clip-path:inset(0 0 50% 0)}
+.orbit1{clip-path:inset(50% 0 0 0);z-index:4}
+main[data-film=true] .filmOrbit{visibility:hidden}
+@media(max-width:620px){
+ .filmControls{right:8px;bottom:max(10px,env(safe-area-inset-bottom))}
+ .filmControls button{width:42px;height:42px}
+ body:has(main[data-stage=hero]) .sugi .sugiDock{right:105px;bottom:5px}
+ body:has(main[data-stage=hero]) .sugi .sugiHi{max-width:calc(100vw - 164px)}
+ .filmLayer:after{background:linear-gradient(#081711bb,#081711aa 42%,transparent 79%)}
+ .filmLayer[data-closing=true]:after{opacity:.78}
+ main[data-film=true]:has(.filmLayer[data-closing=true]) .copy :is(small,h1,h1 div+div,p){color:#fff7e4;text-shadow:0 2px 12px #0009}
+ .filmOrbit{height:25%;top:59%}
+}
+@media(prefers-reduced-motion:reduce){.filmOrbit,main[data-film=false] .filmControls .pause{display:none}}
+main[data-film=true] .product .caption{display:none}
+@media(max-width:375px){body:has(main[data-stage=hero]) .sugi .sugiHi{font-size:11px;padding:6px 24px 6px 8px}}

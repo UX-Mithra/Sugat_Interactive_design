@@ -4,7 +4,7 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import './footer.css'
 
 const destinations={
- Tableware:'.catTabs',Spices:'#spice-collection','Product Catalogue':'.catTabs',
+ 'Herbal powders':'#spice-collection','Contact form':'.finalForm',Tableware:'.catTabs',Spices:'#spice-collection','Product Catalogue':'.catTabs',
  'About Us':'#our-story','Samples & Bulk Orders':'#orders','Global Buyers':'#global-buyers',
  'Business Inquiry':'#business-inquiry','Back to Top':'.brand'
 }
@@ -17,7 +17,7 @@ export function visit(label){
  if(label==='Tableware')target.querySelectorAll('button')[1].click()
  const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
  const focus=()=>{
-  const el=target.matches('.catTabs')?target.querySelector('[aria-pressed=true]'):target
+  const el=label==='Herbal powders'?target.querySelector('.spiceLinks button:last-child'):target.matches('.catTabs')?target.querySelector('[aria-pressed=true]'):target
   if(!el.matches('a,button'))el.tabIndex=-1
   el.focus({preventScroll:true})
  }
@@ -25,6 +25,7 @@ export function visit(label){
  if(behavior==='smooth')window.addEventListener('scrollend',focus,{once:true})
  else requestAnimationFrame(()=>requestAnimationFrame(focus))
  if(label==='Back to Top')window.scrollTo({top:0,behavior})
+ else if(label==='Herbal powders'&&innerWidth<=850)target.querySelector('.spiceLinks').scrollIntoView({behavior,block:'end'})
  else target.scrollIntoView({behavior,block:'start'})
 }
 

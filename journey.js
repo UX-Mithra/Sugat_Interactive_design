@@ -127,6 +127,9 @@ export function journey(root,controller,reduce,select,intro){
   if(px>1&&intro.progress()<1)intro.progress(1)
   previous=px
   changeStage(p<.01?'hero':p<.985?'travel':out<.02?'cards':out<.96?'travel':!crafts?'feature':next<.035?'craft':next<.93?'travel':end<.025?'materials':ware.interactive?'size':inCatalogue?'catalogue':ware.storyView.ready?'nature':'travel')
+  root.style.setProperty('--orbit',1-phase(p,0,.2))
+  root.style.setProperty('--expand',1+.15*phase(p,0,.2))
+  products[2].style.setProperty('--pieces',phase(out,.20,.58))
   const lift=reduce?0:phase(p,.18,.43),land=phase(p,reduce?.15:.43,.87)
   const fade=phase(p,.39,.61),away=phase(p,0,.22)
   const idle=(1-phase(p,0,.19)+phase(p,.86,1))*(1-out)

@@ -79,7 +79,11 @@ export default function Buyers({inquire,orders,order}){
  const [active,setActive]=useState(0)
  const [picked,setPicked]=useState(false)
  useBuyerMotion(root,orders)
- const ask=()=>{setPicked(true);inquire(topics[active]?.[0]||'Business inquiry')}
+ const ask=()=>{
+  setPicked(true)
+  window.dispatchEvent(new CustomEvent('sugat-contact',{detail:topics[active]?.[0]||'Business inquiry'}))
+  requestAnimationFrame(()=>visit('.finalForm','input'))
+ }
  function visit(selector,focus){
   const target=document.querySelector(selector)
   target.querySelector(focus).focus({preventScroll:true})
@@ -95,7 +99,7 @@ export default function Buyers({inquire,orders,order}){
      <h2 id="buyerTitle"><span><b>Rooted in India.</b></span> <span><b>Ready for the world.</b></span></h2>
      <p>Discover product sourcing and wholesale opportunities designed around the requirements of international businesses.</p>
      <div className="buyerActions">
-      <button className="buyerPrimary" onClick={ask} aria-haspopup="dialog">Let’s Do Business <span>→</span></button>
+      <button className="buyerPrimary" onClick={ask}>Let’s Do Business <span>→</span></button>
       <button className="buyerLink" onClick={catalogue}>Explore Our Catalogue</button>
      </div>
     </div>
@@ -108,7 +112,7 @@ export default function Buyers({inquire,orders,order}){
        </button></h3>
        <div className="buyerAnswer" id={'answer'+i} role="region" aria-labelledby={'topic'+i} inert={active!==i}>
         <div><p>{copy}</p>
-         {i===5&&<button className="buyerLink" onClick={ask} aria-haspopup="dialog">Discuss a partnership →</button>}
+         {i===5&&<button className="buyerLink" onClick={ask}>Discuss a partnership →</button>}
         </div>
        </div>
       </div>
@@ -119,7 +123,7 @@ export default function Buyers({inquire,orders,order}){
      <svg className="buyerRail" viewBox="0 -4 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H100" vectorEffect="non-scaling-stroke"/></svg><i className="buyerPoint" aria-hidden="true"/>
      <button onClick={catalogue}>Select a product</button>
      <button onClick={()=>visit('#orders','.orderPick select')}>Choose order details</button>
-     <button onClick={ask} aria-haspopup="dialog">Prepare an inquiry</button>
+     <button onClick={ask}>Prepare an inquiry</button>
     </nav>
    </div>
   </div>

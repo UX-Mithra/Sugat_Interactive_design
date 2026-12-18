@@ -61,8 +61,8 @@ export function catalogueMotion(root,reduce){
   grid.style.setProperty('--glint',t*230-105+'%')
   paths.forEach(({el,x,y,w:cardW},i)=>{
    const a=smooth(t,.25+i*.036,.78+i*.04)
-   const dx=cx+[-.12,.3,.04,-.29][i]*width*final.scale-x
-   const dy=cy+[0,.06,.12,.18][i]*width*final.scale-y
+   const dx=cx+[-.29,-.12,.04,.3][i]*width*final.scale-x
+   const dy=cy+[.18,0,.12,.06][i]*width*final.scale-y
    const arc=Math.sin(a*Math.PI)*h*(.06+.025*i)
    el.style.opacity=smooth(t,.21+i*.034,.44+i*.034)
    el.style.transform=reduce||a===1?'':'translate3d('+dx*(1-a)+'px,'+(dy*(1-a)-arc)+'px,0) scale('+mix(Math.min(1,width*final.scale*.26/cardW),1,a)+')'

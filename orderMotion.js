@@ -6,14 +6,13 @@ gsap.registerPlugin(ScrollTrigger)
 const clamp=gsap.utils.clamp(0,1)
 const smooth=t=>{const x=clamp(t);return x*x*(3-2*x)}
 
-// The catalogue's lift already places the image in its final preview.
-// Apply a second, independent translation from that preview to the order slot.
+// Move the selected grid image directly into the order visual.
 export function useOrderMotion(root,grid,source,product){
  useLayoutEffect(()=>{
   const section=root.current,list=grid.current
   const card=list.querySelector('[data-id="'+source.id+'"]')
   const lift=card.querySelector('.catLift'),image=lift.querySelector('img')
-  const preview=list.nextElementSibling,links=preview.nextElementSibling,from=preview.querySelector('.catLanding')
+  const links=list.nextElementSibling
   const target=section.querySelector('.orderAnchor'),panel=section.querySelector('.orderLayout')
   const media=gsap.matchMedia()
   media.add({motion:'(prefers-reduced-motion: no-preference)',reduced:'(prefers-reduced-motion: reduce)'},ctx=>{
@@ -40,25 +39,25 @@ export function useOrderMotion(root,grid,source,product){
     section.style.setProperty('--line',reduce?1:smooth(exit))
     links.style.opacity=compact&&t?1-smooth(t/.27):''
     links.inert=compact&&t>.26
-    preview.lastElementChild.inert=t>(compact?.28:.5)
+
     const move=reduce?Number(t>.7):compact?smooth((t-.15)/.53):smooth((t-.06)/.79)
     const grouped=reduce?Number(t>.7):smooth((t-.72)/.26)
     section.style.setProperty('--group',grouped)
     section.style.setProperty('--surface',reduce?1:smooth((t-.18)/.6))
-    preview.lastElementChild.style.opacity=t?1-smooth(t/(compact?.28:.52)):''
+    list.style.setProperty('--dim',move)
+    card.toggleAttribute('data-lift',move>0)
     if(!move){
      lift.style.translate=lift.style.scale=image.style.clipPath=''
      return
     }
-    const a=from.getBoundingClientRect(),b=target.getBoundingClientRect()
-    const src=lift.parentElement.getBoundingClientRect()
-    const fit=Math.min(a.width/src.width,a.height/src.height)
-    const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2
-    lift.style.scale=1+(b.width/src.width/fit-1)*move
-    // Scale around the original image centre without scaling its existing translation.
-    lift.style.transformOrigin='center'
-    const k=Number(lift.style.scale)
-    lift.style.translate=(dx*move+(1-k)*(a.left+a.width/2-src.left-src.width/2))+'px '+(dy*move+(1-k)*(a.top+a.height/2-src.top-src.height/2)-Math.sin(move*Math.PI)*innerHeight*.09)+'px'
+    const src=lift.parentElement.getBoundingClientRect(),b=target.getBoundingClientRect()
+    if(!src.width||!b.width)return
+    const dx=b.left+b.width/2-src.left-src.width/2
+    const sy=src.top+src.height/2
+    const dy=b.top+b.height/2-sy
+    const start=Math.max(0,bar-src.height/2-sy)
+    lift.style.scale=1+(b.width/src.width-1)*move
+    lift.style.translate=dx*move+'px '+(start*(1-move)+dy*move-Math.sin(move*Math.PI)*innerHeight*.09)+'px'
     image.style.clipPath=source===product?'':'inset(0 0 '+grouped*100+'% 0)'
    }
    function queue(){if(!frame)frame=requestAnimationFrame(render)}
@@ -80,9 +79,9 @@ export function useOrderMotion(root,grid,source,product){
    render()
    return ()=>{
     trigger.kill();observer.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(tracking)
-    links.inert=preview.lastElementChild.inert=false;links.style.opacity=''
+    card.removeAttribute('data-lift');list.style.removeProperty('--dim');links.inert=false;links.style.opacity=''
     target.removeEventListener('transitionrun',follow)
-    lift.style.translate=lift.style.scale=lift.style.transformOrigin=image.style.clipPath=preview.lastElementChild.style.opacity=''
+    lift.style.translate=lift.style.scale=lift.style.transformOrigin=image.style.clipPath=''
    }
   },section)
   return ()=>media.revert()

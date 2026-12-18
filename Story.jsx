@@ -103,10 +103,10 @@ export default function Story({children,catalogue,order,topic}){
    <img className="storySpice" loading="lazy" src="/collection/cardamom.png" alt="Green cardamom pods"/>
   </div>
   <Finale catalogue={catalogue} order={order} topic={topic}/>
-  <dialog ref={dialog} className="storyDialog" aria-labelledby="craftTitle" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+  <dialog ref={dialog} className="storyDialog" aria-labelledby="craftDetailTitle" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
    <div><button aria-label="Close detail" onClick={()=>dialog.current.close()}>×</button>
     <img src="/collection/elephant.png" loading="lazy" alt="Close view of the elephant and its raised floral decoration"/>
-    <h3 id="craftTitle">Decorative elephant</h3>
+    <h3 id="craftDetailTitle">Decorative elephant</h3>
     <p>A flower sits inside each diamond on the saddle. The same motif repeats around the oval base.</p>
    </div>
   </dialog>

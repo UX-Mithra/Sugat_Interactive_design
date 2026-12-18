@@ -116,6 +116,11 @@ export default function Finale({catalogue,order,topic}){
   if(order.configured)setData(old=>({...old,...fromOrder(order)}))
  },[order.configured,order.item.id,order.type,order.size,order.amount])
  useEffect(()=>setData(old=>({...old,topic})),[topic])
+ useEffect(()=>{
+  function contact(e){setData(old=>({...old,topic:e.detail}))}
+  window.addEventListener('sugat-contact',contact)
+  return ()=>window.removeEventListener('sugat-contact',contact)
+ },[])
  function inquire(herb){
   setData(old=>({...old,name:herb?'Herbal powder':selected.name,groups:[herb?'Other':'Spices'],unit:'kg',kind:kinds[2],variation:'',amount:''}))
   const form=root.current.querySelector('.finalForm')

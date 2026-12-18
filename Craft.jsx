@@ -2,30 +2,26 @@ import React,{useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import './craft.css'
 
-// Complementary masks trace the visible objects in the supplied 4:3 artwork.
-// The image is defined once and these same regions travel through all stages.
-const jars='M0 0H264V348L281 382L276 397L279 427L275 452L277 463L275 510L280 522L280 541L290 568V675H0Z'
-const bowl='M900 0H851L845 313L759 331L740 353L741 369L718 377L700 389L688 410L690 446Q622 451 632 469L639 507L647 521L618 584V675H900Z'
-const elephant='M282 0H405L420 251Q464 227 506 252Q523 204 584 222L580 241Q528 217 567 264Q596 341 490 320L478 354L502 441Q555 442 591 460L596 514L622 531L610 582V675H290L290 568L280 541L280 522L275 510L277 463L275 452L279 427L276 397L281 382L264 348V0Z'
+// Each catalogue PNG keeps its own transparent edges when lifted or highlighted.
 const pieces=[
- {name:'Elephant',detail:'A raised trunk, patterned saddle and carved pedestal define the elephant’s silhouette.',path:elephant,origin:'440px 450px'},
- {name:'Decorative containers',detail:'Two lidded vessels pair pointed finials with repeating leaf motifs.',path:jars,origin:'158px 500px'},
- {name:'Decorative plate',detail:'A central flower is framed by curling leaves and concentric bands of ornament.',path:'M0 0H900V675H0Z '+jars+' '+elephant+' '+bowl,origin:'636px 290px'},
- {name:'Lidded bowl',detail:'A floral lid sits inside a wide bowl with a patterned band around the rim.',path:bowl,origin:'759px 528px'}
+ {name:'Elephant',detail:'A raised trunk, patterned saddle and carved pedestal define the elephant’s silhouette.',art:[['elephant',186,225,478,357]],origin:'430px 425px'},
+ {name:'Decorative containers',detail:'Two lidded vessels pair pointed finials with repeating leaf motifs.',art:[['jar',-24,160,268,402],['jar',113,295,187,280]],origin:'158px 500px'},
+ {name:'Decorative plate',detail:'A central flower is framed by curling leaves and concentric bands of ornament.',art:[['floral-plate',235,35,781,521]],origin:'625px 290px'},
+ {name:'Lidded bowl',detail:'An openwork lid sits above a band of raised flowers.',art:[['pierced-jar',582,316,334,292]],origin:'747px 514px'}
 ]
 export const artSource='/display/handicrafts.png?v=2'
 export function CraftArt({pick,preview,focus}){
  return <svg className="item craftArt" viewBox="0 0 900 675" role="img" aria-label="Decorative containers, elephant, plate and lidded bowl" onPointerLeave={()=>preview(null)}>
-  <defs>
-   <image id="originalCraft" href={artSource} width="900" height="675"/>
-   {pieces.map((piece,i)=><clipPath key={i} id={'region'+i}><path d={piece.path} clipRule="evenodd"/></clipPath>)}
-  </defs>
-  {[2,1,0,3].map(i=><g key={i} className="craftPiece" data-index={i} data-focus={focus===null?'none':focus===i?'selected':'other'} style={{'--pivot':pieces[i].origin}}>
-   <g className="craftLift"><g clipPath={'url(#region'+i+')'}>
-    <use href="#originalCraft"/>
-   </g></g>
-  </g>)}
-  {pieces.map((piece,i)=><path key={i} className="pieceTarget" aria-hidden="true" d={piece.path} fillRule="evenodd" fill="transparent"
+  <image href={artSource} width="900" height="675" style={{opacity:'calc(1 - var(--pieces,0))'}}/>
+  <g style={{opacity:'var(--pieces,0)'}}>
+   {[2,1,0,3].map(i=><g key={i} className="craftPiece" data-index={i} data-focus={focus===null?'none':focus===i?'selected':'other'} style={{'--pivot':pieces[i].origin}}>
+    <g className="craftLift">{pieces[i].art.map(([id,x,y,width,height],j)=>
+     <image key={j} href={'/collection/'+id+'.png'} x={x} y={y} width={width} height={height}/>
+    )}</g>
+   </g>)}
+  </g>
+  {[[2,638,259,222,226],[1,147,398,118,180],[0,437,409,165,151],[3,745,493,134,142]].map(([i,cx,cy,rx,ry])=>
+   <ellipse key={i} className="pieceTarget" aria-hidden="true" cx={cx} cy={cy} rx={rx} ry={ry} fill="transparent"
     onPointerEnter={e=>{if(e.pointerType!=='touch')preview(i)}} onClick={()=>pick(i)}/>)}
  </svg>
 }
